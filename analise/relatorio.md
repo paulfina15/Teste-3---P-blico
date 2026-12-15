@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 15/12/2026 13:36 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 15/12/2026 13:39 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -11,7 +11,7 @@ Gerado em 15/12/2026 13:36 (horário de Brasília) por `analise_chuva.py`.
 **Agora:**
 
 - Viracopos, 15/12 13:00: Pressão caindo em 3 h (chance histórica em 6 h: 16%, normal 13%); Vento de noroeste (chance histórica em 6 h: 21%, normal 15%).
-- estação da Prefeitura, 15/12 12:00: Vento de noroeste (chance histórica em 6 h: 21%, normal 15%); Vento forte (chance histórica em 6 h: 8%, normal 12%).
+- estação da Prefeitura, 15/12 12:00: Vento de noroeste (chance histórica em 6 h: 21%, normal 15%).
 
 ## Como ler as tabelas
 
@@ -144,12 +144,12 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-15 13:36-03:00.
+Última atualização: 2026-12-15 13:39-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 5 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 14 horas novas |
+| METAR Viracopos (IEM) | ok | 0 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 0 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
