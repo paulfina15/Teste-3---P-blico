@@ -1,0 +1,53 @@
+name: Análise de chuva
+
+on:
+  schedule:
+    - cron: "13 9 * * *"    # uma vez por dia, 06:13 em Brasília
+  workflow_dispatch:
+  push:                      # teste: roda quando a análise muda nesta branch de desenvolvimento
+    branches: [claude/quirky-goodall-rxlazc]
+    paths: [analise_chuva.py, atualiza_regiao.py, requirements-analise.txt, .github/workflows/analise.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analise
+  cancel-in-progress: false
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-analise.txt
+
+      - run: pip install -r requirements-analise.txt
+
+      - name: Atualizar histórico regional (METAR, CEMADEN/IAC/ANA, ERA5, Open-Meteo, INMET)
+        run: python atualiza_regiao.py
+
+      - name: Gerar relatório
+        run: python analise_chuva.py
+
+      - name: Gravar no repositório
+        run: |
+          git add analise/ data/historico_regiao/
+          if git diff --cached --quiet; then
+            echo "Nada novo para gravar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Análise de chuva de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "Não consegui enviar o commit." && exit 1
