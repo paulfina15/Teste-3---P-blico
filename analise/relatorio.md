@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 15/12/2026 08:32 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 15/12/2026 13:36 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,7 +10,8 @@ Gerado em 15/12/2026 08:32 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 15/12 08:00: Pressão caindo em 3 h (chance histórica em 6 h: 16%, normal 13%); Vento de noroeste (chance histórica em 6 h: 21%, normal 15%); Umidade alta (chance histórica em 6 h: 22%, normal 12%).
+- Viracopos, 15/12 13:00: Pressão caindo em 3 h (chance histórica em 6 h: 16%, normal 13%); Vento de noroeste (chance histórica em 6 h: 21%, normal 15%).
+- estação da Prefeitura, 15/12 12:00: Vento de noroeste (chance histórica em 6 h: 21%, normal 15%); Vento forte (chance histórica em 6 h: 8%, normal 12%).
 
 ## Como ler as tabelas
 
@@ -79,7 +80,32 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-Ainda não há leituras gravadas em data/historico.csv.
+3 leituras de 15/12/2026 08:32 a 15/12/2026 12:46 (0,2 dias; cerca de 6% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+
+Ainda há menos de 2 dias de dados por hora; a análise própria começa quando houver mais histórico.
+### Quanto histórico ainda falta
+
+Para tirar conclusão, cada condição precisa de pelo menos 30 horas em 10 dias diferentes, com chuva em seguida em 5 delas (horizonte de 6 h). A estimativa usa a frequência de cada condição no histórico regional.
+
+| Condição | Já observado na estação | Falta (estimativa) |
+|---|---|---|
+| Pressão caindo em 3 h | 0 h · 0 dias · 0 com chuva | ≈ 16 dias |
+| Pressão subindo em 3 h | 0 h · 0 dias · 0 com chuva | ≈ 16 dias |
+| Pressão caindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 32 dias |
+| Pressão subindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 33 dias |
+| Vento de norte | 0 h · 0 dias · 0 com chuva | ≈ 17 dias |
+| Vento de nordeste | 0 h · 0 dias · 0 com chuva | ≈ 26 dias |
+| Vento de leste | 0 h · 0 dias · 0 com chuva | ≈ 15 dias |
+| Vento de sudeste | 0 h · 0 dias · 0 com chuva | ≈ 12 dias |
+| Vento de sul | 0 h · 0 dias · 0 com chuva | ≈ 27 dias |
+| Vento de sudoeste | 0 h · 0 dias · 0 com chuva | ≈ 38 dias |
+| Vento de oeste | 0 h · 0 dias · 0 com chuva | ≈ 25 dias |
+| Vento de noroeste | 0 h · 0 dias · 0 com chuva | ≈ 27 dias |
+| Vento forte | 0 h · 0 dias · 0 com chuva | ≈ 20 dias |
+| Rajada forte | 0 h · 0 dias · 0 com chuva | ≈ 8 meses |
+| Umidade alta | 0 h · 0 dias · 0 com chuva | ≈ 15 dias |
+| Umidade subindo | 0 h · 0 dias · 0 com chuva | ≈ 11 dias |
+| Queda de temperatura | 0 h · 0 dias · 0 com chuva | ≈ 2 meses |
 
 ## 3. Comparação com a previsão do Open-Meteo
 
@@ -93,37 +119,37 @@ Previsões desde 12/2021.
 | 6 h | 39.046 | 41% | 6% | 64% | 59% | Rajada forte: 30% |
 | 12 h | 38.984 | 52% | 9% | 74% | 48% | Rajada forte: 36% |
 
-**Previsão do Open-Meteo para as próximas 12 h:** 4,2 mm no total, probabilidade máxima de 71% (às 19:00).
+**Previsão do Open-Meteo para as próximas 12 h:** 13,2 mm no total, probabilidade máxima de 90% (às 18:00).
 
 ## 4. Comparação com estações vizinhas (CEMADEN, IAC, ANA, INMET)
 
 Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atraso de semanas). ⚠ incompleto = o posto mandou menos da metade das horas; não é usado na análise.
 
-| Dia | Louveira (Delegacia de Policia) (CEMADEN) ⚠ incompleto | Vinhedo (Casa de Agricultura) (CEMADEN) | Jundiaí (PCH Porto Góes Bom Jardim) (ANA) | Jundiaí (Fazenda Grande) (CEMADEN) |
-|---|---|---|---|---|
-| 02/12 | 0,2 | 6,0 | 5,0 | 9,0 |
-| 03/12 | 0,4 | 1,2 | 0,0 | 0,0 |
-| 04/12 | 0,0 | 0,2 | 0,0 | 0,0 |
-| 05/12 | 0,2 | 0,4 | 11,4 | 22,2 |
-| 06/12 | 1,4 | 4,4 | 14,4 | 26,8 |
-| 07/12 | 0,6 | 12,0 | 39,6 | 70,4 |
-| 08/12 | 0,2 | 1,8 | 0,0 | 0,0 |
-| 09/12 | 0,6 | 9,1 | 10,0 | 18,4 |
-| 10/12 | 0,6 | 11,6 | 11,2 | 20,8 |
-| 11/12 | 0,4 | 35,6 | 39,4 | 66,8 |
-| 12/12 | 0,2 | 0,2 | 0,2 | 0,0 |
-| 13/12 | 0,2 | 0,0 | 0,0 | 0,0 |
-| 14/12 | 0,2 | 16,3 | 15,0 | 38,0 |
-| 15/12 | 0,2 | 5,2 | 3,2 | 4,6 |
+| Dia | Prefeitura (Plugfield) | Louveira (Delegacia de Policia) (CEMADEN) ⚠ incompleto | Vinhedo (Casa de Agricultura) (CEMADEN) | Jundiaí (PCH Porto Góes Bom Jardim) (ANA) | Jundiaí (Fazenda Grande) (CEMADEN) |
+|---|---|---|---|---|---|
+| 02/12 | – | 0,2 | 6,0 | 5,0 | 9,0 |
+| 03/12 | – | 0,4 | 1,2 | 0,0 | 0,0 |
+| 04/12 | – | 0,0 | 0,2 | 0,0 | 0,0 |
+| 05/12 | – | 0,2 | 0,4 | 11,4 | 22,2 |
+| 06/12 | – | 1,4 | 4,4 | 14,4 | 26,8 |
+| 07/12 | – | 0,6 | 12,0 | 39,6 | 70,4 |
+| 08/12 | – | 0,2 | 1,8 | 0,0 | 0,0 |
+| 09/12 | – | 0,6 | 9,1 | 10,0 | 18,4 |
+| 10/12 | – | 0,6 | 11,6 | 11,2 | 20,8 |
+| 11/12 | – | 0,4 | 35,6 | 39,4 | 66,8 |
+| 12/12 | – | 0,2 | 0,2 | 0,2 | 0,0 |
+| 13/12 | – | 0,2 | 0,0 | 0,0 | 0,0 |
+| 14/12 | – | 0,2 | 16,3 | 15,0 | 38,0 |
+| 15/12 | 3,0 | 0,2 | 5,6 | 3,2 | 4,8 |
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-15 08:32-03:00.
+Última atualização: 2026-12-15 13:36-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 0 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 1 horas novas |
+| METAR Viracopos (IEM) | ok | 5 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 14 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
-| Previsões arquivadas (Open-Meteo) | ok | 43440 horas novas |
+| Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
