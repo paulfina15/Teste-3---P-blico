@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "13 9 * * *"    # uma vez por dia, 06:13 em Brasília
   workflow_dispatch:
-  push:                      # teste: roda quando a análise muda nesta branch de desenvolvimento
-    branches: [claude/quirky-goodall-rxlazc]
-    paths: [analise_chuva.py, atualiza_regiao.py, requirements-analise.txt, .github/workflows/analise.yml]
 
 permissions:
   contents: write
