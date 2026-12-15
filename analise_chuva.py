@@ -201,10 +201,13 @@ def condicoes(X: pd.DataFrame) -> tuple[dict[str, pd.Series], dict]:
     p = X["pressao"]
     dp3, dp24 = p - p.shift(3), p - p.shift(24)
     # a pressão sobe e desce todo dia (maré atmosférica): compara com o normal do horário e do mês
-    normal_dp3 = dp3.groupby([loc.month, loc.hour]).transform("mean")
+    grupos = dp3.groupby([loc.month, loc.hour])
+    # só compara com o "normal" quando ele vem de pelo menos 20 dias daquele mês e horário
+    normal_dp3 = grupos.transform("mean").where(grupos.transform("count") >= 20)
     a3 = dp3 - normal_dp3
     vento = X["vento"]
-    limite_vento = vento.quantile(0.9)
+    # limite de vento forte só com amostra suficiente (estação nova tem poucas leituras)
+    limite_vento = vento.quantile(0.9) if vento.notna().sum() >= 100 else np.nan
     setor = ((X["direcao"] + 22.5) // 45 % 8).where((vento > 0) & X["direcao"].between(1, 360))
     du3 = X["umidade"] - X["umidade"].shift(3)
     dt1 = X["temperatura"] - X["temperatura"].shift(1)
