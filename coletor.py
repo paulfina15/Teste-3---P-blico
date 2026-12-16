@@ -284,6 +284,9 @@ def main() -> int:
 
     anexar_csv(HISTORICO, COLUNAS, linha)
     print(f"Gravada leitura de {linha['data_hora_leitura']} (fonte: {linha['fonte']}).")
+    # à noite (luminosidade zero) o widget não informa a radiação: não é falha
+    if "radiacao_wm2" in faltando and str(linha.get("luminosidade_lux")) in ("0", "0.0"):
+        faltando.remove("radiacao_wm2")
     if faltando:
         registrar_falha("valor_faltando", "Leitura " + linha["data_hora_leitura"] + ": " + ", ".join(faltando))
     return 0
