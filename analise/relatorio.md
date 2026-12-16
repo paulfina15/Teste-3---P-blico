@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 15/12/2026 13:39 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 16/12/2026 06:56 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,8 +10,8 @@ Gerado em 15/12/2026 13:39 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 15/12 13:00: Pressão caindo em 3 h (chance histórica em 6 h: 16%, normal 13%); Vento de noroeste (chance histórica em 6 h: 21%, normal 15%).
-- estação da Prefeitura, 15/12 12:00: Vento de noroeste (chance histórica em 6 h: 21%, normal 15%).
+- Viracopos, 16/12 06:00: Vento de norte (chance histórica em 6 h: 21%, normal 14%); Umidade alta (chance histórica em 6 h: 22%, normal 12%).
+- estação da Prefeitura, 16/12 06:00: Umidade alta (chance histórica em 6 h: 22%, normal 12%).
 
 ## Como ler as tabelas
 
@@ -80,7 +80,8 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-3 leituras de 15/12/2026 08:32 a 15/12/2026 12:46 (0,2 dias; cerca de 6% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+18 leituras de 15/12/2026 08:32 a 16/12/2026 06:19 (0,9 dias; cerca de 8% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+Falhas registradas nos últimos 7 dias: valor_faltando: 10, sem_dados: 3.
 
 Ainda há menos de 2 dias de dados por hora; a análise própria começa quando houver mais histórico.
 ### Quanto histórico ainda falta
@@ -119,7 +120,7 @@ Previsões desde 12/2021.
 | 6 h | 39.046 | 41% | 6% | 64% | 59% | Rajada forte: 30% |
 | 12 h | 38.984 | 52% | 9% | 74% | 48% | Rajada forte: 36% |
 
-**Previsão do Open-Meteo para as próximas 12 h:** 13,2 mm no total, probabilidade máxima de 90% (às 18:00).
+**Previsão do Open-Meteo para as próximas 12 h:** 23,7 mm no total, probabilidade máxima de 100% (às 12:00).
 
 ## 4. Comparação com estações vizinhas (CEMADEN, IAC, ANA, INMET)
 
@@ -127,7 +128,6 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 
 | Dia | Prefeitura (Plugfield) | Louveira (Delegacia de Policia) (CEMADEN) ⚠ incompleto | Vinhedo (Casa de Agricultura) (CEMADEN) | Jundiaí (PCH Porto Góes Bom Jardim) (ANA) | Jundiaí (Fazenda Grande) (CEMADEN) |
 |---|---|---|---|---|---|
-| 02/12 | – | 0,2 | 6,0 | 5,0 | 9,0 |
 | 03/12 | – | 0,4 | 1,2 | 0,0 | 0,0 |
 | 04/12 | – | 0,0 | 0,2 | 0,0 | 0,0 |
 | 05/12 | – | 0,2 | 0,4 | 11,4 | 22,2 |
@@ -140,16 +140,17 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 | 12/12 | – | 0,2 | 0,2 | 0,2 | 0,0 |
 | 13/12 | – | 0,2 | 0,0 | 0,0 | 0,0 |
 | 14/12 | – | 0,2 | 16,3 | 15,0 | 38,0 |
-| 15/12 | 3,0 | 0,2 | 5,6 | 3,2 | 4,8 |
+| 15/12 | 18,0 | 0,2 | 10,0 | 3,2 | 17,8 |
+| 16/12 | 0,0 | 0,2 | 4,2 | 0,0 | 0,0 |
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-15 13:39-03:00.
+Última atualização: 2026-12-16 06:56-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 0 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 0 horas novas |
-| ERA5 (Open-Meteo) | ok | 0 horas novas |
-| Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
+| METAR Viracopos (IEM) | ok | 18 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 48 horas novas |
+| ERA5 (Open-Meteo) | ok | 24 horas novas |
+| Previsões arquivadas (Open-Meteo) | ok | 24 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
