@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 17/12/2026 06:54 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 18/12/2026 06:51 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,8 +10,8 @@ Gerado em 17/12/2026 06:54 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 17/12 06:00: Vento de sudeste (chance histórica em 6 h: 7%, normal 11%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
-- estação da Prefeitura, 17/12 05:00: Vento de sul (chance histórica em 6 h: 14%, normal 13%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+- Viracopos, 18/12 06:00: Vento de leste (chance histórica em 6 h: 10%, normal 11%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+- estação da Prefeitura, 18/12 06:00: Vento de sudoeste (chance histórica em 6 h: 19%, normal 14%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
 
 ## Como ler as tabelas
 
@@ -24,7 +24,7 @@ Gerado em 17/12/2026 06:54 (horário de Brasília) por `analise_chuva.py`.
 
 ## 1. Histórico regional (já permite conclusões)
 
-Período: 01/2015 a 12/2026, 95.005 horas em 4.306 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
+Período: 01/2015 a 12/2026, 95.010 horas em 4.306 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
 
 Chance normal de chover, partindo de uma hora sem chuva: 7% em 3 h, 12% em 6 h, 20% em 12 h.
 
@@ -41,14 +41,14 @@ Vento forte = a partir de 24 km/h (os 10% maiores do aeroporto). Rajada forte = 
 | Vento de norte | 10.416 h · 2.535 dias | 12% / 8% ▲ | 22% / 14% ▲ | 35% / 23% ▲ |
 | Vento de nordeste | 5.090 h · 2.210 dias | 11% / 7% ▲ | 17% / 12% ▲ | 30% / 21% ▲ |
 | Vento de leste | 14.540 h · 3.541 dias | 6% / 7% ≈ | 10% / 11% ≈ | 18% / 19% ▼ |
-| Vento de sudeste | 40.088 h · 3.900 dias | 4% / 7% ▼ | 7% / 11% ▼ | 12% / 19% ▼ |
+| Vento de sudeste | 40.093 h · 3.900 dias | 4% / 7% ▼ | 7% / 11% ▼ | 12% / 19% ▼ |
 | Vento de sul | 6.043 h · 2.485 dias | 9% / 8% ≈ | 14% / 13% ≈ | 20% / 20% ≈ |
 | Vento de sudoeste | 3.438 h · 1.735 dias | 13% / 9% ▲ | 19% / 14% ▲ | 26% / 21% ▲ |
 | Vento de oeste | 5.320 h · 2.112 dias | 13% / 10% ▲ | 20% / 16% ▲ | 28% / 23% ▲ |
 | Vento de noroeste | 4.845 h · 2.013 dias | 12% / 9% ▲ | 21% / 16% ▲ | 31% / 23% ▲ |
 | Vento forte | 12.857 h · 2.421 dias | 6% / 8% ▼ | 8% / 12% ▼ | 13% / 19% ▼ |
 | Rajada forte | 577 h · 430 dias | 26% / 9% ▲ | 31% / 15% ▲ | 36% / 22% ▲ |
-| Umidade alta | 17.399 h · 2.985 dias | 15% / 7% ▲ | 23% / 12% ▲ | 34% / 21% ▲ |
+| Umidade alta | 17.404 h · 2.985 dias | 15% / 7% ▲ | 23% / 12% ▲ | 34% / 21% ▲ |
 | Umidade subindo | 18.875 h · 4.011 dias | 7% / 7% ≈ | 11% / 11% ≈ | 16% / 18% ▼ |
 | Queda de temperatura | 2.455 h · 2.095 dias | 17% / 9% ▲ | 20% / 14% ▲ | 24% / 20% ▲ |
 
@@ -80,10 +80,9 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-46 leituras de 15/12/2026 08:32 a 17/12/2026 05:24 (1,9 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
-Falhas registradas nos últimos 7 dias: valor_faltando: 23, sem_dados: 6.
+80 leituras de 15/12/2026 08:32 a 18/12/2026 06:15 (2,9 dias; cerca de 11% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+Falhas registradas nos últimos 7 dias: valor_faltando: 37, sem_dados: 7.
 
-Ainda há menos de 2 dias de dados por hora; a análise própria começa quando houver mais histórico.
 ### Quanto histórico ainda falta
 
 Para tirar conclusão, cada condição precisa de pelo menos 30 horas em 10 dias diferentes, com chuva em seguida em 5 delas (horizonte de 6 h). A estimativa usa a frequência de cada condição no histórico regional.
@@ -95,18 +94,18 @@ Para tirar conclusão, cada condição precisa de pelo menos 30 horas em 10 dias
 | Pressão caindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 32 dias |
 | Pressão subindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 33 dias |
 | Vento de norte | 0 h · 0 dias · 0 com chuva | ≈ 17 dias |
-| Vento de nordeste | 0 h · 0 dias · 0 com chuva | ≈ 26 dias |
+| Vento de nordeste | 1 h · 1 dias · 0 com chuva | ≈ 25 dias |
 | Vento de leste | 0 h · 0 dias · 0 com chuva | ≈ 15 dias |
-| Vento de sudeste | 0 h · 0 dias · 0 com chuva | ≈ 12 dias |
-| Vento de sul | 0 h · 0 dias · 0 com chuva | ≈ 27 dias |
-| Vento de sudoeste | 0 h · 0 dias · 0 com chuva | ≈ 38 dias |
+| Vento de sudeste | 1 h · 1 dias · 0 com chuva | ≈ 10 dias |
+| Vento de sul | 6 h · 2 dias · 0 com chuva | ≈ 27 dias |
+| Vento de sudoeste | 7 h · 1 dias · 0 com chuva | ≈ 33 dias |
 | Vento de oeste | 0 h · 0 dias · 0 com chuva | ≈ 25 dias |
 | Vento de noroeste | 0 h · 0 dias · 0 com chuva | ≈ 27 dias |
 | Vento forte | 0 h · 0 dias · 0 com chuva | ≈ 20 dias |
 | Rajada forte | 0 h · 0 dias · 0 com chuva | ≈ 8 meses |
-| Umidade alta | 0 h · 0 dias · 0 com chuva | ≈ 15 dias |
-| Umidade subindo | 0 h · 0 dias · 0 com chuva | ≈ 11 dias |
-| Queda de temperatura | 0 h · 0 dias · 0 com chuva | ≈ 2 meses |
+| Umidade alta | 13 h · 3 dias · 0 com chuva | ≈ 11 dias |
+| Umidade subindo | 3 h · 1 dias · 0 com chuva | ≈ 11 dias |
+| Queda de temperatura | 1 h · 1 dias · 0 com chuva | ≈ 2 meses |
 
 ## 3. Comparação com a previsão do Open-Meteo
 
@@ -116,11 +115,11 @@ Previsões desde 12/2021.
 
 | Janela | Horas comparadas | Choveu quando previu | Choveu quando não previu | Chuvas que ela previu | Alarmes falsos | Melhor condição do histórico |
 |---|---|---|---|---|---|---|
-| 3 h | 39.317 | 29% | 5% | 55% | 71% | Rajada forte: 26% |
-| 6 h | 39.296 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
-| 12 h | 39.234 | 52% | 9% | 74% | 48% | Rajada forte: 36% |
+| 3 h | 39.321 | 30% | 5% | 56% | 70% | Rajada forte: 26% |
+| 6 h | 39.302 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
+| 12 h | 39.242 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
 
-**Previsão do Open-Meteo para as próximas 12 h:** 8,5 mm no total, probabilidade máxima de 96% (às 09:00).
+**Previsão do Open-Meteo para as próximas 12 h:** 4,7 mm no total, probabilidade máxima de 90% (às 15:00).
 
 ## 4. Comparação com estações vizinhas (CEMADEN, IAC, ANA, INMET)
 
@@ -128,7 +127,6 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 
 | Dia | Prefeitura (Plugfield) | Louveira (Delegacia de Policia) (CEMADEN) ⚠ incompleto | Vinhedo (Casa de Agricultura) (CEMADEN) | Jundiaí (PCH Porto Góes Bom Jardim) (ANA) | Jundiaí (Fazenda Grande) (CEMADEN) |
 |---|---|---|---|---|---|
-| 04/12 | – | 0,0 | 0,2 | 0,0 | 0,0 |
 | 05/12 | – | 0,2 | 0,4 | 11,4 | 22,2 |
 | 06/12 | – | 1,4 | 4,4 | 14,4 | 26,8 |
 | 07/12 | – | 0,6 | 12,0 | 39,6 | 70,4 |
@@ -141,18 +139,19 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 | 14/12 | – | 0,2 | 16,3 | 15,0 | 38,0 |
 | 15/12 | 18,0 | 0,2 | 10,0 | 3,2 | 17,8 |
 | 16/12 | 76,5 | 0,2 | 7,2 | 24,0 | 59,8 |
-| 17/12 | 0,3 | 0,4 | 0,4 | 0,0 | 0,0 |
+| 17/12 | 0,3 | 0,4 | 4,8 | 0,2 | 0,0 |
+| 18/12 | 0,0 | 0,2 | 1,4 | 0,0 | 0,0 |
 
-Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 1,8 hPa acima da de Viracopos (36 horas comparadas; correlação 0,23).
+Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,2 hPa acima da de Viracopos (61 horas comparadas; correlação 0,41).
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-17 06:54-03:00.
+Última atualização: 2026-12-18 06:51-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 35 observações novas |
+| METAR Viracopos (IEM) | ok | 24 observações novas |
 | Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 73 horas novas |
 | ERA5 (Open-Meteo) | ok | 24 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 24 horas novas |
-| INMET A744/A755 | **falhou** | falha ao consultar: HTTPSConnectionPool(host='portal.inmet.gov.br', port=443): Max retries exceeded with url: /uploads/dadoshistoricos/2026.zip (Caused by ConnectTimeoutError(<HTTPSConnection(host='portal.inmet.gov.br', port=443) at 0x7081d8483d40>, 'Connection to portal.inmet.gov.br timed out. (con |
+| INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
