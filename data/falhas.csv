@@ -44,3 +44,4 @@ data_hora_coleta,tipo,detalhe
 2026-12-18T03:39:56-03:00,valor_faltando,Leitura 2026-12-18T03:33:00-03:00: radiacao_wm2
 2026-12-18T04:46:06-03:00,valor_faltando,Leitura 2026-12-18T04:45:00-03:00: radiacao_wm2
 2026-12-18T08:25:24-03:00,sem_dados,O widget não carregou dentro do tempo de espera.
+2026-12-18T10:40:43-03:00,sem_dados,O widget não carregou dentro do tempo de espera.
