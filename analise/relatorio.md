@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 19/12/2026 18:39 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 19/12/2026 18:51 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -15,11 +15,11 @@ Gerado em 19/12/2026 18:39 (horário de Brasília) por `analise_chuva.py`.
 
 ## Hoje e amanhã
 
-Previsão do Open-Meteo para Louveira baixada às 18:39. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
+Previsão do Open-Meteo para Louveira baixada às 18:51; os períodos de hoje começam às 19h, a próxima hora cheia. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
 
 | Período | Open-Meteo prevê | Normal (nov–jan) | Quando previu isso, choveu | Cenários com chuva | Estimativa |
 |---|---|---|---|---|---|
-| Hoje, 18h–24h (noite) | 4,3 mm, mais às 18h (prob. até 94%) | 35% | 74% · 37% (68 dias) | 74% · 8% | **75% · 20%** |
+| Hoje, 19h–24h (noite) | 0,0 mm (prob. até 76%) | 33% | 12% · 5% (272 dias) | 43% · 3% | **25% · 5%** |
 | Amanhã, 0h–6h (madrugada) | 0,0 mm (prob. até 16%) | 26% | 10% · 2% (317 dias) | 18% · 1% | **15% · 0%** |
 | Amanhã, 6h–12h (manhã) | 0,0 mm (prob. até 15%) | 23% | 6% · 0% (254 dias) | 22% · 2% | **15% · 0%** |
 | Amanhã, 12h–18h (tarde) | 3,2 mm, mais às 15h (prob. até 86%) | 32% | 46% · 20% (109 dias) | 83% · 26% | **65% · 25%** |
@@ -35,7 +35,7 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 | Período | ECMWF (Europa) | GFS (EUA) | ICON (Alemanha) | UKMO (Reino Unido) | Météo-France | JMA (Japão) |
 |---|---|---|---|---|---|---|
-| Hoje, 18h–24h (noite) | 2,1 | 2,6 | 1,2 | 0,0 | 9,9 | 1,3 |
+| Hoje, 19h–24h (noite) | 0,1 | 0,3 | 0,0 | 0,0 | 7,1 | 1,0 |
 | Amanhã, 0h–6h (madrugada) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,1 |
 | Amanhã, 6h–12h (manhã) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,4 |
 | Amanhã, 12h–18h (tarde) | 5,9 | 0,0 | 0,2 | 15,6 | 0,2 | 2,7 |
@@ -46,7 +46,6 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 | Hora | Temperatura | Umidade | Pressão (hPa) | Vento (rajada) km/h | Céu | Chuva nas 3 h seguintes · prob. |
 |---|---|---|---|---|---|---|
-| Hoje 18h | 21,9 °C | 97% | 1014,0 | NO 12 (36) | encoberto | 4,3 mm · 94% |
 | Hoje 21h | 21,5 °C | 97% | 1014,6 | N 8 (13) | encoberto | 0,0 mm · 33% |
 | Amanhã 0h | 20,7 °C | 97% | 1014,9 | N 7 (17) | limpo | 0,0 mm · 16% |
 | Amanhã 3h | 20,3 °C | 98% | 1014,2 | NO 5 (14) | nublado | 0,0 mm · 8% |
@@ -59,10 +58,10 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 **O que muda no resto de hoje (até 24h):**
 
-- **Temperatura:** mínima de 21,1 °C às 23h e máxima de 21,9 °C às 18h.
-- **Umidade:** de 97% (às 18h) a 98%.
-- **Pressão:** 1014,0 hPa no início e 1015,4 hPa no fim; máxima 1015,6 às 22h, mínima 1014,0 às 18h. A estação da Prefeitura costuma marcar 2,2 hPa a mais.
-- **Vento:** predominante de norte, até 12 km/h, rajadas de até 36 km/h às 18h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,4 km/h em Viracopos.
+- **Temperatura:** mínima de 21,1 °C às 23h e máxima de 21,6 °C às 19h.
+- **Umidade:** de 97% (às 20h) a 98%.
+- **Pressão:** 1014,1 hPa no início e 1015,4 hPa no fim; máxima 1015,6 às 22h, mínima 1014,1 às 19h. A estação da Prefeitura costuma marcar 2,2 hPa a mais.
+- **Vento:** predominante de norte, até 10 km/h, rajadas de até 23 km/h às 19h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,4 km/h em Viracopos.
 - **Instabilidade (CAPE):** até 1.030 J/kg às 19h — ar um pouco instável.
 
 **O que muda amanhã (20/12):**
@@ -141,7 +140,7 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-103 leituras de 15/12/2026 08:32 a 19/12/2026 18:08 (4,4 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+104 leituras de 15/12/2026 08:32 a 19/12/2026 18:39 (4,4 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
 Falhas registradas nos últimos 7 dias: valor_faltando: 38, sem_dados: 19.
 
 Chuva conhecida hora a hora (choveu ou não): 68 de 107 horas (64%). Horas sem leitura contam quando o acumulado do ano mostra que não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.
@@ -209,12 +208,12 @@ Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média,
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-19 18:39-03:00.
+Última atualização: 2026-12-19 18:51-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 1 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 2 horas novas |
+| METAR Viracopos (IEM) | ok | 0 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 1 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
