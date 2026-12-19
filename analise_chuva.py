@@ -174,6 +174,60 @@ def horario_estacao(e: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     return X, chuva
 
 
+def acumulado_estacao(e: pd.DataFrame) -> pd.DataFrame:
+    """Chuva acumulada contínua da estação (mm), a partir do acumulado do ano, que só zera na virada do ano.
+
+    Colunas: c = acumulado contínuo; trecho = muda a cada virada de ano (a chuva entre a última leitura do
+    ano velho e a meia-noite fica de fora, por isso limites que atravessam a virada não são confiáveis)."""
+    if e.empty or "chuva_ano_mm" not in e:
+        return pd.DataFrame(columns=["c", "trecho"])
+    s = pd.to_numeric(e.set_index("utc")["chuva_ano_mm"], errors="coerce").dropna().sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    virada = s.diff() < -1  # o acumulado do ano voltou a zero
+    c = (s + s.shift(1).where(virada, 0).cumsum()).cummax()  # oscilações pequenas para baixo não contam
+    return pd.DataFrame({"c": c, "trecho": virada.cumsum()})
+
+
+def limites_chuva_estacao(ac: pd.DataFrame, inicio: pd.DatetimeIndex, horas: int) -> tuple[pd.Series, pd.Series]:
+    """Menor e maior chuva possível entre t e t+horas, para cada t, usando só as leituras gravadas.
+
+    Entre duas leituras o acumulado só pode crescer. Então a chuva da janela é pelo menos o que subiu
+    entre a primeira e a última leitura dentro dela, e no máximo o que subiu entre a última leitura
+    antes dela e a primeira depois. Hora sem leitura e sem mudança no acumulado = hora sem chuva."""
+    vazio = pd.Series(np.nan, index=inicio)
+    if ac.empty:
+        return vazio, vazio.copy()
+    t = ac.index.asi8
+    v, tr = ac["c"].to_numpy(float), ac["trecho"].to_numpy()
+    n = len(t)
+    b0 = inicio.asi8
+    b1 = (inicio + pd.Timedelta(hours=horas)).asi8
+
+    def ultima_ate(b):  # última leitura <= b
+        i = np.searchsorted(t, b, side="right") - 1
+        return np.where(i >= 0, v[np.clip(i, 0, n - 1)], np.nan), np.clip(i, 0, n - 1)
+
+    def primeira_desde(b):  # primeira leitura >= b
+        j = np.searchsorted(t, b, side="left")
+        return np.where(j < n, v[np.clip(j, 0, n - 1)], np.nan), np.clip(j, 0, n - 1)
+
+    a0, ia0 = ultima_ate(b0)
+    p0, _ = primeira_desde(b0)
+    a1, _ = ultima_ate(b1)
+    p1, jp1 = primeira_desde(b1)
+    menor = np.clip(a1 - p0, 0, None)
+    maior = np.where(tr[ia0] == tr[jp1], p1 - a0, np.nan)  # atravessa a virada do ano: sem limite superior
+    return pd.Series(menor, index=inicio), pd.Series(maior, index=inicio)
+
+
+def chuva_janela_estacao(ac: pd.DataFrame, inicio: pd.DatetimeIndex, horas: int) -> pd.Series:
+    """1 se choveu (>= limiar) entre t e t+horas, 0 se com certeza não choveu, NaN se não dá para saber."""
+    menor, maior = limites_chuva_estacao(ac, inicio, horas)
+    lim = LIMIAR_CHUVA_MM - 1e-9
+    r = np.where(menor >= lim, 1.0, np.where(maior < lim, 0.0, np.nan))
+    return pd.Series(r, index=inicio)
+
+
 def chuva_regional() -> tuple[pd.Series, pd.Series]:
     """Chuva por hora no pluviômetro de referência e qual posto foi usado."""
     p = ler_fonte("pluviometros")
@@ -239,16 +293,22 @@ def familia(nome: str) -> str:
     return nome
 
 
-def avaliar_tudo(X: pd.DataFrame, chuva_h: pd.Series, pares: bool = True) -> dict:
+def avaliar_tudo(X: pd.DataFrame, chuva_h: pd.Series, pares: bool = True, janela=None) -> dict:
+    """janela(horas) -> 1/0/NaN por hora; se não vier, é calculada de chuva_h (pluviômetros regionais)."""
     idx = X.index.intersection(chuva_h.index)
     X, chuva_h = X.loc[idx], chuva_h.loc[idx]
     conds, info = condicoes(X)
-    seco = chuva_h.shift(1) < LIMIAR_CHUVA_MM  # partindo de uma hora sem chuva
+    if janela is None:
+        def janela(horas):
+            return janela_futura(chuva_h, horas)
+        seco = chuva_h.shift(1) < LIMIAR_CHUVA_MM  # partindo de uma hora sem chuva
+    else:
+        seco = janela(1).reindex(idx).shift(1) == 0
     loc = idx.tz_convert(TZ)
     dia = pd.Series(loc.date, index=idx)
     res = {"info": info, "isoladas": {}, "pares": {}, "alvos": {}, "base": {}}
     for h in HORIZONTES:
-        alvo = janela_futura(chuva_h, h).where(seco)
+        alvo = janela(h).reindex(idx).where(seco)
         esperado = alvo.groupby([loc.month, loc.hour]).transform("mean")
         res["alvos"][h] = (alvo, esperado)
         res["base"][h] = {"p": float(alvo.mean()), "n": int(alvo.notna().sum())}
@@ -349,11 +409,18 @@ def secao_estacao(e: pd.DataFrame, res_reg: dict) -> list[str]:
         out.append(f"**Atenção: a última leitura gravada tem {fmt_num(ultima_h, 0)} horas.** Veja data/falhas.csv e a aba Actions.")
     out.append("")
     X, chuva = horario_estacao(e)
+    ac = acumulado_estacao(e)
+    if len(X):
+        conhecida = chuva_janela_estacao(ac, X.index, 1).notna()
+        out.append(f"Chuva conhecida hora a hora (choveu ou não): {fmt_int(conhecida.sum())} de {fmt_int(len(conhecida))} horas "
+                   f"({fmt_pct(conhecida.mean())}). Horas sem leitura contam quando o acumulado do ano mostra que "
+                   "não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.")
+        out.append("")
     if len(X) < 48:
         out.append("Ainda há menos de 2 dias de dados por hora; a análise própria começa quando houver mais histórico.")
         res = None
     else:
-        res = avaliar_tudo(X, chuva, pares=False)
+        res = avaliar_tudo(X, chuva, pares=False, janela=lambda h: chuva_janela_estacao(ac, X.index, h))
     # quanto falta
     out.append("### Quanto histórico ainda falta")
     out.append("")
