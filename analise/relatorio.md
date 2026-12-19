@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 19/12/2026 17:06 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 19/12/2026 17:28 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,8 +10,71 @@ Gerado em 19/12/2026 17:06 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 19/12 16:00: Pressão subindo em 3 h (chance histórica em 6 h: 18%, normal 13%); Vento de oeste (chance histórica em 6 h: 20%, normal 16%); Rajada forte (chance histórica em 6 h: 31%, normal 15%); Umidade alta (chance histórica em 6 h: 23%, normal 12%); Umidade subindo (chance histórica em 6 h: 11%, normal 11%).
-- estação da Prefeitura, 19/12 16:00: Pressão subindo em 24 h (chance histórica em 6 h: 12%, normal 12%); Vento de sul (chance histórica em 6 h: 14%, normal 13%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+- Viracopos, 19/12 17:00: Pressão subindo em 3 h (chance histórica em 6 h: 18%, normal 13%); Pressão subindo em 24 h (chance histórica em 6 h: 12%, normal 12%); Vento de sul (chance histórica em 6 h: 14%, normal 13%); Umidade alta (chance histórica em 6 h: 23%, normal 12%); Umidade subindo (chance histórica em 6 h: 11%, normal 11%).
+- estação da Prefeitura, 19/12 17:00: Vento de norte (chance histórica em 6 h: 22%, normal 14%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+
+## Hoje e amanhã
+
+Previsão do Open-Meteo para Louveira baixada às 17:28. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
+
+| Período | Open-Meteo prevê | Normal (nov–jan) | Quando previu isso, choveu | Cenários com chuva | Estimativa |
+|---|---|---|---|---|---|
+| Hoje, 17h–18h (tarde) | 0,8 mm, mais às 17h (prob. até 100%) | 19% | 38% · 5% (87 dias) | 66% · 0% | **50% · 0%** |
+| Hoje, 18h–24h (noite) | 4,3 mm, mais às 18h (prob. até 94%) | 35% | 74% · 37% (68 dias) | 74% · 8% | **75% · 20%** |
+| Amanhã, 0h–6h (madrugada) | 0,0 mm (prob. até 16%) | 26% | 10% · 2% (317 dias) | 18% · 1% | **15% · 0%** |
+| Amanhã, 6h–12h (manhã) | 0,0 mm (prob. até 15%) | 23% | 6% · 0% (254 dias) | 22% · 2% | **15% · 0%** |
+| Amanhã, 12h–18h (tarde) | 3,2 mm, mais às 15h (prob. até 86%) | 32% | 46% · 20% (109 dias) | 83% · 26% | **65% · 25%** |
+| Amanhã, 18h–24h (noite) | 0,7 mm, mais às 18h (prob. até 86%) | 35% | 47% · 20% (70 dias) | 79% · 15% | **65% · 15%** |
+| **Amanhã, dia todo** | 3,9 mm, mais às 15h (prob. até 86%) | 56% | 65% · 32% (95 dias) | 94% · 47% | **80% · 40%** |
+
+- **Normal:** quantas vezes choveu nessas horas do dia em nov–jan, nos dias com previsão arquivada (desde 2022).
+- **Quando previu isso, choveu:** nos dias da mesma época em que o Open-Meteo previu uma quantidade parecida para as mesmas horas, quanto choveu de fato no pluviômetro de referência. O arquivo guarda previsões de curto prazo; para amanhã o acerto tende a ser um pouco menor. **?** = menos de 15 dias parecidos (não entra na estimativa).
+- **Cenários com chuva:** fração dos 122 cenários dos conjuntos de previsão (ECMWF 51, GFS 31, ICON 40) que mostram chuva no período. A pancada de verão é localizada: um cenário com chuva na região não garante chuva em Louveira.
+- **Estimativa:** média das duas colunas anteriores.
+
+Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é grande:
+
+| Período | ECMWF (Europa) | GFS (EUA) | ICON (Alemanha) | UKMO (Reino Unido) | Météo-France | JMA (Japão) |
+|---|---|---|---|---|---|---|
+| Hoje, 17h–18h (tarde) | 2,0 | 1,7 | 0,0 | 0,0 | 3,4 | 0,2 |
+| Hoje, 18h–24h (noite) | 2,1 | 2,6 | 1,2 | 0,0 | 9,9 | 1,1 |
+| Amanhã, 0h–6h (madrugada) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,9 |
+| Amanhã, 6h–12h (manhã) | 0,0 | 0,0 | 0,0 | 0,4 | 0,3 | 2,1 |
+| Amanhã, 12h–18h (tarde) | 5,9 | 0,0 | 0,2 | 9,8 | 0,2 | 4,6 |
+| Amanhã, 18h–24h (noite) | 0,5 | 6,5 | 4,8 | 1,1 | 0,0 | 2,2 |
+| **Amanhã, dia todo** | 6,4 | 6,5 | 5,0 | 11,3 | 0,8 | 9,8 |
+
+**Medições previstas (a cada 3 h):**
+
+| Hora | Temperatura | Umidade | Pressão (hPa) | Vento (rajada) km/h | Céu | Chuva nas 3 h seguintes · prob. |
+|---|---|---|---|---|---|---|
+| Hoje 18h | 21,9 °C | 97% | 1014,0 | NO 12 (36) | encoberto | 4,3 mm · 94% |
+| Hoje 21h | 21,5 °C | 97% | 1014,6 | N 8 (13) | encoberto | 0,0 mm · 33% |
+| Amanhã 0h | 20,7 °C | 97% | 1014,9 | N 7 (17) | limpo | 0,0 mm · 16% |
+| Amanhã 3h | 20,3 °C | 98% | 1014,2 | NO 5 (14) | nublado | 0,0 mm · 8% |
+| Amanhã 6h | 20,7 °C | 97% | 1015,2 | N 8 (12) | nublado | 0,0 mm · 6% |
+| Amanhã 9h | 26,2 °C | 75% | 1016,5 | NO 13 (29) | poucas nuvens | 0,0 mm · 15% |
+| Amanhã 12h | 28,5 °C | 67% | 1016,0 | O 13 (36) | poucas nuvens | 1,2 mm · 57% |
+| Amanhã 15h | 25,1 °C | 86% | 1015,4 | NO 14 (39) | encoberto | 2,0 mm · 86% |
+| Amanhã 18h | 23,5 °C | 92% | 1014,8 | O 4 (26) | encoberto | 0,5 mm · 86% |
+| Amanhã 21h | 22,7 °C | 97% | 1016,9 | N 6 (10) | encoberto | 0,2 mm · 53% |
+
+**O que muda no resto de hoje (até 24h):**
+
+- **Temperatura:** mínima de 21,1 °C às 23h e máxima de 23,2 °C às 17h.
+- **Umidade:** de 89% (às 17h) a 98%.
+- **Pressão:** 1013,0 hPa no início e 1015,4 hPa no fim; máxima 1015,6 às 22h, mínima 1013,0 às 17h. A estação da Prefeitura costuma marcar 2,2 hPa a mais.
+- **Vento:** predominante de norte, até 13 km/h, rajadas de até 36 km/h às 18h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,5 km/h em Viracopos.
+- **Instabilidade (CAPE):** até 1.450 J/kg às 17h — ar um pouco instável.
+
+**O que muda amanhã (20/12):**
+
+- **Temperatura:** mínima de 20,1 °C às 4h e máxima de 29,2 °C às 13h; cai 4,1 °C em 2 h até as 15h (os modelos dão máxima entre 26,6 e 30,5 °C).
+- **Umidade:** de 66% (às 13h) a 98%; pode haver neblina por volta das 0h (ar saturado, céu aberto e pouco vento).
+- **Pressão:** 1014,9 hPa no início e 1017,1 hPa no fim; máxima 1017,2 às 22h, mínima 1014,2 às 2h. Variação normal do dia (sobe de manhã, cai à tarde, sobe à noite). A estação da Prefeitura costuma marcar 2,2 hPa a mais.
+- **Vento:** predominante de noroeste, até 16 km/h, rajadas de até 39 km/h às 15h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,5 km/h em Viracopos.
+- **Instabilidade (CAPE):** até 2.570 J/kg às 13h — ar muito instável, favorece trovoadas fortes com rajadas.
+- **Sol:** mais forte por volta das 13h (até 978 W/m²).
 
 ## Como ler as tabelas
 
@@ -80,7 +143,7 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-101 leituras de 15/12/2026 08:32 a 19/12/2026 16:46 (4,3 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+102 leituras de 15/12/2026 08:32 a 19/12/2026 17:11 (4,4 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
 Falhas registradas nos últimos 7 dias: valor_faltando: 38, sem_dados: 18.
 
 ### Quanto histórico ainda falta
@@ -140,18 +203,18 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 | 16/12 | 76,5 | 0,2 | 7,2 | 24,0 | 59,8 |
 | 17/12 | 0,3 | 0,4 | 4,8 | 0,2 | 0,0 |
 | 18/12 | 3,0 | 0,2 | 4,0 | 2,2 | 1,6 |
-| 19/12 | 14,7 | 0,2 | 1,6 | 11,0 | 31,2 |
+| 19/12 | 15,0 | 0,2 | 1,6 | 11,0 | 31,2 |
 
-Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,2 hPa acima da de Viracopos (74 horas comparadas; correlação 0,50).
+Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,2 hPa acima da de Viracopos (75 horas comparadas; correlação 0,50).
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-19 17:06-03:00.
+Última atualização: 2026-12-19 17:28-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 13 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 32 horas novas |
+| METAR Viracopos (IEM) | ok | 1 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 0 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
