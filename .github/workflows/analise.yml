@@ -2,7 +2,7 @@ name: Análise de chuva
 
 on:
   schedule:
-    - cron: "13 9 * * *"    # uma vez por dia, 06:13 em Brasília
+    - cron: "13 */3 * * *"  # a cada 3 horas: 00h13, 03h13, 06h13 ... 21h13 em Brasília
   workflow_dispatch:
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Análise de chuva de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git commit -q -m "Análise de chuva de $(TZ=America/Sao_Paulo date +'%d/%m/%Y %Hh%M')"
           for i in 1 2 3 4; do
             git pull -q --rebase && git push -q && exit 0
             sleep $((i * 5))

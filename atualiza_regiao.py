@@ -260,6 +260,48 @@ def previsao_proximas_horas(horas: int = 12) -> pd.DataFrame:
     return p
 
 
+OM_HORARIAS = ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "precipitation",
+               "precipitation_probability", "pressure_msl", "cloud_cover", "wind_speed_10m",
+               "wind_direction_10m", "wind_gusts_10m", "cape", "shortwave_radiation"]
+# modelos comparados (nome no Open-Meteo -> nome no relatório)
+OM_MODELOS = {"ecmwf_ifs025": "ECMWF (Europa)", "gfs_seamless": "GFS (EUA)", "icon_seamless": "ICON (Alemanha)",
+              "ukmo_seamless": "UKMO (Reino Unido)", "meteofrance_seamless": "Météo-France", "jma_seamless": "JMA (Japão)"}
+# conjuntos de cenários (cada modelo roda dezenas de vezes com pequenas variações)
+OM_CONJUNTOS = {"ecmwf_ifs025": "ECMWF", "gfs025": "GFS", "icon_seamless": "ICON"}
+
+
+def horario_om(j: dict) -> pd.DataFrame:
+    """Converte a resposta JSON horária do Open-Meteo numa tabela indexada pela hora local."""
+    h = pd.DataFrame(j["hourly"])
+    h["time"] = pd.to_datetime(h["time"])
+    return h.set_index("time")
+
+
+def previsao_hoje_amanha(hoje: date | None = None) -> dict[str, pd.DataFrame]:
+    """Previsão hora a hora de hoje e amanhã: a principal do Open-Meteo, a de cada modelo
+    e a de cada cenário dos conjuntos. Só a principal é obrigatória."""
+    hoje = hoje or datetime.now(TZ).date()
+    base = {"latitude": LAT, "longitude": LON, "timezone": "America/Sao_Paulo",
+            "start_date": hoje.isoformat(), "end_date": (hoje + timedelta(days=1)).isoformat()}
+    pedidos = {
+        "principal": ("https://api.open-meteo.com/v1/forecast", {"hourly": ",".join(OM_HORARIAS)}),
+        "modelos": ("https://api.open-meteo.com/v1/forecast",
+                    {"hourly": "precipitation,temperature_2m", "models": ",".join(OM_MODELOS)}),
+        "cenarios": ("https://ensemble-api.open-meteo.com/v1/ensemble",
+                     {"hourly": "precipitation", "models": ",".join(OM_CONJUNTOS)}),
+    }
+    out = {}
+    for chave, (url, params) in pedidos.items():
+        try:
+            out[chave] = horario_om(get(url, params={**base, **params}, timeout=120, tentativas=3).json())
+        except Exception as e:
+            if chave == "principal":
+                raise
+            print(f"Previsão '{chave}' indisponível: {e}")
+            out[chave] = pd.DataFrame()
+    return out
+
+
 # ---------------------------------------------------------------- INMET
 INMET_COLS = ["data", "hora", "chuva_mm", "pressao_estacao_hpa", "pressao_max_hpa", "pressao_min_hpa",
               "radiacao_kjm2", "temperatura_c", "ponto_orvalho_c", "temp_max_c", "temp_min_c",

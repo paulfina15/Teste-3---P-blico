@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import datetime, timedelta
 from itertools import combinations
 from pathlib import Path
@@ -22,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from atualiza_regiao import TZ, ler_fonte, previsao_proximas_horas
+from atualiza_regiao import OM_MODELOS, TZ, ler_fonte, previsao_hoje_amanha, previsao_proximas_horas
 
 RAIZ = Path(__file__).resolve().parent
 HISTORICO = RAIZ / "data" / "historico.csv"
@@ -443,6 +444,292 @@ def secao_agora(X_reg: pd.DataFrame, res: dict, e: pd.DataFrame) -> list[str]:
     return out or ["- Sem leituras recentes para avaliar."]
 
 
+# ---------------------------------------------------------------- hoje e amanhã
+BLOCOS = [(0, 6, "madrugada"), (6, 12, "manhã"), (12, 18, "tarde"), (18, 24, "noite")]
+FAIXAS_BLOCO = [-1, 0.19, 1, 5, 10, math.inf]
+FAIXAS_DIA = [-1, 0.19, 1, 5, 10, 20, math.inf]
+MIN_CASOS_CALIB = 15
+LIMIAR_FORTE_MM = 5
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def calibracao_openmeteo(chuva_h: pd.Series) -> pd.DataFrame:
+    """Previsto pelo Open-Meteo x medido no pluviômetro de referência, hora a hora (horário local)."""
+    prev = ler_fonte("openmeteo_previsao")
+    if prev.empty or chuva_h.empty:
+        return pd.DataFrame()
+    prev["utc"] = pd.to_datetime(prev["data_hora_utc"], utc=True)
+    s = prev.drop_duplicates("utc", keep="last").set_index("utc")["chuva_prevista_mm"].sort_index()
+    d = pd.concat([chuva_h.rename("obs"), s.rename("prev")], axis=1, sort=True)
+    d = d[d["prev"].notna()]
+    loc = d.index.tz_convert(TZ)
+    d["dia"], d["hora"], d["mes"] = loc.date, loc.hour, loc.month
+    d["choveu"] = (d["obs"] >= LIMIAR_CHUVA_MM).where(d["obs"].notna())
+    return d.reset_index(drop=True)
+
+
+def meses_vizinhos(mes: int) -> list[int]:
+    return [(mes - 2) % 12 + 1, mes, mes % 12 + 1]
+
+
+def chance_calibrada(d: pd.DataFrame, mes: int, h_ini: int, h_fim: int, soma: float) -> dict:
+    """Para as mesmas horas do dia (h_ini até h_fim) na mesma época: quanto choveu normalmente
+    e quanto choveu nos dias em que o Open-Meteo previu uma quantidade parecida."""
+    vazio = {"normal": np.nan, "p": np.nan, "p_forte": np.nan, "n": 0}
+    if d.empty:
+        return vazio
+    horas = h_fim - h_ini
+    x = d[d["mes"].isin(meses_vizinhos(mes)) & (d["hora"] >= h_ini) & (d["hora"] < h_fim)]
+    sel = x.groupby("dia").agg(prev=("prev", "sum"), n_prev=("prev", "count"), obs=("obs", "sum"),
+                               n_obs=("obs", "count"), choveu=("choveu", "max"))
+    sel = sel[(sel["n_prev"] == horas) & (sel["n_obs"] >= math.ceil(0.8 * horas))]
+    if sel.empty:
+        return vazio
+    sel["choveu"] = sel["choveu"].astype(bool)
+    faixas = FAIXAS_DIA if horas > 12 else FAIXAS_BLOCO
+    faixa = pd.cut(sel["prev"], faixas, labels=False)
+    alvo = int(pd.cut([soma], faixas, labels=False)[0])
+    g = sel[faixa == alvo]
+    return {"normal": sel["choveu"].mean(), "p": g["choveu"].mean() if len(g) else np.nan,
+            "p_forte": (g["obs"] >= LIMIAR_FORTE_MM).mean() if len(g) else np.nan, "n": len(g)}
+
+
+def nome_conjunto(coluna: str) -> str:
+    m = re.sub(r"^precipitation_(member\d+_)?", "", coluna)
+    for chave, nome in [("ecmwf", "ECMWF"), ("gfs", "GFS"), ("gefs", "GFS"), ("icon", "ICON")]:
+        if chave in m:
+            return nome
+    return m
+
+
+def chance_cenarios(cen: pd.DataFrame, ini: datetime, fim: datetime) -> dict:
+    """Fração dos cenários dos conjuntos com chuva no período."""
+    vazio = {"p": np.nan, "p_forte": np.nan, "n": 0}
+    if cen is None or cen.empty:
+        return vazio
+    w = cen[(cen.index >= ini) & (cen.index < fim)]
+    cols = [c for c in w.columns if c.startswith("precipitation")]
+    if w.empty or not cols:
+        return vazio
+    tot = w[cols].sum(min_count=len(w)).dropna()  # cenário com hora faltando fica de fora
+    if tot.empty:
+        return vazio
+    return {"p": (tot >= LIMIAR_CHUVA_MM).mean(), "p_forte": (tot >= LIMIAR_FORTE_MM).mean(), "n": len(tot),
+            "por_modelo": tot.groupby(tot.index.map(nome_conjunto)).size().to_dict()}
+
+
+def media_disponivel(*valores: float) -> float:
+    v = [x for x in valores if x is not None and not (isinstance(x, float) and math.isnan(x))]
+    return float(np.mean(v)) if v else np.nan
+
+
+def fmt_aprox(x: float) -> str:
+    return "–" if x is None or math.isnan(x) else f"{round(20 * x) * 5:.0f}%"
+
+
+def periodos(agora: datetime) -> list[tuple[str, datetime, datetime, int | None]]:
+    """Períodos de hoje que ainda não acabaram, os quatro de amanhã e o dia todo de amanhã."""
+    h0 = agora.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    hoje = datetime.combine(agora.date(), datetime.min.time())
+    amanha = hoje + timedelta(days=1)
+    out = []
+    for i, (a, b, nome) in enumerate(BLOCOS):
+        ini, fim = hoje + timedelta(hours=a), hoje + timedelta(hours=b)
+        if fim > h0:
+            ini = max(ini, h0)
+            out.append((f"Hoje, {ini.hour}h–{b}h ({nome})", ini, fim, i))
+    for i, (a, b, nome) in enumerate(BLOCOS):
+        out.append((f"Amanhã, {a}h–{b}h ({nome})", amanha + timedelta(hours=a), amanha + timedelta(hours=b), i))
+    out.append(("**Amanhã, dia todo**", amanha, amanha + timedelta(days=1), None))
+    return out
+
+
+def setor_vento(graus: float) -> str:
+    if graus is None or math.isnan(graus):
+        return "–"
+    return SETORES[int(((graus + 22.5) // 45) % 8)]
+
+
+def ceu(nuvens: float) -> str:
+    if nuvens is None or math.isnan(nuvens):
+        return "–"
+    return "limpo" if nuvens < 20 else "poucas nuvens" if nuvens < 50 else "nublado" if nuvens < 85 else "encoberto"
+
+
+def ventos_medios(e: pd.DataFrame) -> tuple[float, float] | None:
+    """Vento médio da Prefeitura e de Viracopos (km/h), nas horas em comum dos últimos 30 dias."""
+    if e.empty:
+        return None
+    m = ler_fonte("metar_SBKP")
+    if m.empty:
+        return None
+    m["utc"] = pd.to_datetime(m["data_hora_utc"], utc=True).dt.floor("h")
+    mv = m.groupby("utc")["vento_kmh"].mean()
+    ev = e.set_index(e["utc"].dt.floor("h"))["vento_kmh"].groupby(level=0).mean()
+    j = pd.concat([ev, mv], axis=1, keys=["pref", "vcp"], sort=True).dropna()
+    j = j[j.index >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=30)]
+    if len(j) < 24 or j["vcp"].mean() <= 0:
+        return None
+    return float(j["pref"].mean()), float(j["vcp"].mean())
+
+
+def mudancas_do_dia(p: pd.DataFrame, modelos: pd.DataFrame, dif_pressao: float | None,
+                    ventos: tuple[float, float] | None, completo: bool) -> list[str]:
+    """Frases sobre o que muda ao longo do período: temperatura, umidade, pressão, vento, instabilidade."""
+    out = []
+    t, u = p["temperature_2m"], p["relative_humidity_2m"]
+    linha = (f"**Temperatura:** mínima de {fmt_num(t.min())} °C às {t.idxmin().hour}h e máxima de "
+             f"{fmt_num(t.max())} °C às {t.idxmax().hour}h")
+    queda = t.diff(2)
+    if len(queda.dropna()) and queda.min() <= -3:
+        linha += f"; cai {fmt_num(-queda.min())} °C em 2 h até as {queda.idxmin().hour}h"
+    if completo and not modelos.empty:
+        tmax = [modelos[c].max() for c in modelos.columns if c.startswith("temperature_2m") and modelos[c].notna().all()]
+        if len(tmax) >= 2:
+            linha += f" (os modelos dão máxima entre {fmt_num(min(tmax))} e {fmt_num(max(tmax))} °C)"
+    out.append(linha + ".")
+    linha = f"**Umidade:** de {fmt_num(u.min(), 0)}% (às {u.idxmin().hour}h) a {fmt_num(u.max(), 0)}%"
+    neblina = p[(u >= 97) & (p["cloud_cover"] < 40) & (p["wind_speed_10m"] < 8) & (p.index.hour <= 8)]
+    if len(neblina):
+        linha += f"; pode haver neblina por volta das {neblina.index[0].hour}h (ar saturado, céu aberto e pouco vento)"
+    out.append(linha + ".")
+    pr = p["pressure_msl"]
+    linha = (f"**Pressão:** {fmt_num(pr.iloc[0])} hPa no início e {fmt_num(pr.iloc[-1])} hPa no fim; "
+             f"máxima {fmt_num(pr.max())} às {pr.idxmax().hour}h, mínima {fmt_num(pr.min())} às {pr.idxmin().hour}h")
+    if completo:
+        delta = pr.iloc[-1] - pr.iloc[0]
+        if delta <= -3:
+            linha += f". Cai {fmt_num(-delta)} hPa no dia: sinal de mudança de tempo (frente ou sistema de chuva)"
+        elif delta >= 3:
+            linha += f". Sobe {fmt_num(delta)} hPa no dia: o tempo tende a firmar"
+        else:
+            linha += ". Variação normal do dia (sobe de manhã, cai à tarde, sobe à noite)"
+    if dif_pressao is not None:
+        linha += (f". A estação da Prefeitura costuma marcar {fmt_num(abs(dif_pressao))} hPa "
+                  f"{'a mais' if dif_pressao >= 0 else 'a menos'}")
+    out.append(linha + ".")
+    setores = p["wind_direction_10m"].map(setor_vento)
+    pred = setores.mode().iloc[0] if len(setores) else "–"
+    raj = p["wind_gusts_10m"]
+    linha = (f"**Vento:** predominante de {NOMES_SETOR.get(pred, pred)}, até {fmt_num(p['wind_speed_10m'].max(), 0)} km/h, "
+             f"rajadas de até {fmt_num(raj.max(), 0)} km/h às {raj.idxmax().hour}h")
+    if ventos is not None:
+        linha += (f". A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de "
+                  f"{fmt_num(ventos[0])} km/h, contra {fmt_num(ventos[1])} km/h em Viracopos")
+    out.append(linha + ".")
+    cape = p["cape"]
+    if cape.notna().any():
+        c = cape.max()
+        nivel = ("estável" if c < 500 else "um pouco instável" if c < 1500 else "instável, favorece pancadas de chuva"
+                 if c < 2500 else "muito instável, favorece trovoadas fortes com rajadas")
+        out.append(f"**Instabilidade (CAPE):** até {fmt_int(c)} J/kg às {cape.idxmax().hour}h — ar {nivel}.")
+    rad = p["shortwave_radiation"]
+    if completo and rad.max() > 50:
+        out.append(f"**Sol:** mais forte por volta das {rad.idxmax().hour}h (até {fmt_int(rad.max())} W/m²).")
+    return out
+
+
+def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dados: dict | None = None) -> list[str]:
+    try:
+        dados = dados or previsao_hoje_amanha(agora.date())
+    except Exception as erro:
+        return [f"Previsão indisponível agora ({type(erro).__name__}: {str(erro)[:120]})."]
+    p, mod, cen = dados["principal"], dados.get("modelos", pd.DataFrame()), dados.get("cenarios", pd.DataFrame())
+    calib = calibracao_openmeteo(chuva_h)
+    mes = agora.month
+    epoca = "–".join(MESES[m - 1] for m in meses_vizinhos(mes)[::2])
+    out = []
+
+    # 1) chance de chuva por período
+    linhas, linhas_mod = [], []
+    for rotulo, ini, fim, bloco in periodos(agora):
+        w = p[(p.index >= ini) & (p.index < fim)]
+        if w.empty:
+            continue
+        soma = float(w["precipitation"].sum())
+        prob = w["precipitation_probability"].max()
+        txt = f"{fmt_num(soma)} mm"
+        if soma >= LIMIAR_CHUVA_MM:
+            txt += f", mais às {w['precipitation'].idxmax().hour}h"
+        if not math.isnan(prob):
+            txt += f" (prob. até {prob:.0f}%)"
+        h_fim = ini.hour + round((fim - ini).total_seconds() / 3600)
+        cal = chance_calibrada(calib, mes, ini.hour, h_fim, soma)
+        cen_r = chance_cenarios(cen, ini, fim)
+        confiavel = cal["n"] >= MIN_CASOS_CALIB
+        est = media_disponivel(cal["p"] if confiavel else np.nan, cen_r["p"])
+        est_f = media_disponivel(cal["p_forte"] if confiavel else np.nan, cen_r["p_forte"])
+        cel_cal = (f"{fmt_pct(cal['p'])} · {fmt_pct(cal['p_forte'])} ({cal['n']} dias)" if cal["n"]
+                   else "–") + ("" if confiavel or not cal["n"] else " ?")
+        cel_cen = f"{fmt_pct(cen_r['p'])} · {fmt_pct(cen_r['p_forte'])}" if cen_r["n"] else "–"
+        linhas.append([rotulo, txt, fmt_pct(cal["normal"]), cel_cal, cel_cen,
+                       f"**{fmt_aprox(est)} · {fmt_aprox(est_f)}**"])
+        if not mod.empty:
+            wm = mod[(mod.index >= ini) & (mod.index < fim)]
+            celulas = []
+            for chave in OM_MODELOS:
+                col = f"precipitation_{chave}"
+                celulas.append(fmt_num(wm[col].sum()) if col in wm and wm[col].notna().all() else "–")
+            linhas_mod.append([rotulo] + celulas)
+    n_cen = chance_cenarios(cen, *periodos(agora)[-1][1:3])
+    out.append(f"Previsão do Open-Meteo para Louveira baixada às {agora:%H:%M}. Em cada célula com dois números: "
+               f"chance de chover (pelo menos {fmt_num(LIMIAR_CHUVA_MM)} mm) · chance de passar de {LIMIAR_FORTE_MM} mm.")
+    out.append("")
+    out.append(tabela(["Período", "Open-Meteo prevê", f"Normal ({epoca})", "Quando previu isso, choveu",
+                       "Cenários com chuva", "Estimativa"], linhas))
+    out.append("")
+    conj = ", ".join(f"{k} {v}" for k, v in n_cen.get("por_modelo", {}).items())
+    out.append(f"- **Normal:** quantas vezes choveu nessas horas do dia em {epoca}, nos dias com previsão arquivada (desde 2022).")
+    out.append("- **Quando previu isso, choveu:** nos dias da mesma época em que o Open-Meteo previu uma quantidade parecida "
+               "para as mesmas horas, quanto choveu de fato no pluviômetro de referência. O arquivo guarda previsões de curto prazo; "
+               f"para amanhã o acerto tende a ser um pouco menor. **?** = menos de {MIN_CASOS_CALIB} dias parecidos (não entra na estimativa).")
+    out.append(f"- **Cenários com chuva:** fração dos {n_cen['n']} cenários dos conjuntos de previsão ({conj or 'indisponíveis'}) "
+               "que mostram chuva no período. A pancada de verão é localizada: um cenário com chuva na região não garante chuva em Louveira.")
+    out.append("- **Estimativa:** média das duas colunas anteriores.")
+    if linhas_mod:
+        out.append("")
+        out.append("Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é grande:")
+        out.append("")
+        out.append(tabela(["Período"] + list(OM_MODELOS.values()), linhas_mod))
+
+    # 2) medições hora a hora (a cada 3 h)
+    h0 = agora.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    hoje = datetime.combine(agora.date(), datetime.min.time())
+    linhas = []
+    for hora in p.index[(p.index >= h0) & (p.index < hoje + timedelta(days=2)) & (p.index.hour % 3 == 0)]:
+        r = p.loc[hora]
+        prox = p[(p.index >= hora) & (p.index < hora + timedelta(hours=3))]
+        dia = "Hoje" if hora < hoje + timedelta(days=1) else "Amanhã"
+        linhas.append([f"{dia} {hora.hour}h", f"{fmt_num(r['temperature_2m'])} °C", f"{fmt_num(r['relative_humidity_2m'], 0)}%",
+                       fmt_num(r["pressure_msl"]),
+                       f"{setor_vento(r['wind_direction_10m'])} {fmt_num(r['wind_speed_10m'], 0)} ({fmt_num(r['wind_gusts_10m'], 0)})",
+                       ceu(r["cloud_cover"]),
+                       f"{fmt_num(prox['precipitation'].sum())} mm · {fmt_num(prox['precipitation_probability'].max(), 0)}%"])
+    out.append("")
+    out.append("**Medições previstas (a cada 3 h):**")
+    out.append("")
+    out.append(tabela(["Hora", "Temperatura", "Umidade", "Pressão (hPa)", "Vento (rajada) km/h", "Céu",
+                       "Chuva nas 3 h seguintes · prob."], linhas))
+
+    # 3) o que muda
+    dif = diferenca_pressao(e)
+    ventos = ventos_medios(e)
+    resto = p[(p.index >= h0) & (p.index < hoje + timedelta(days=1))]
+    amanha = p[(p.index >= hoje + timedelta(days=1)) & (p.index < hoje + timedelta(days=2))]
+    mod_amanha = mod[(mod.index >= hoje + timedelta(days=1)) & (mod.index < hoje + timedelta(days=2))] if not mod.empty else mod
+    if len(resto) >= 3:
+        out.append("")
+        out.append(f"**O que muda no resto de hoje (até 24h):**")
+        out.append("")
+        out += [f"- {l}" for l in mudancas_do_dia(resto, pd.DataFrame(), dif[0] if dif else None, ventos, False)]
+    if len(amanha) == 24:
+        out.append("")
+        out.append(f"**O que muda amanhã ({(hoje + timedelta(days=1)):%d/%m}):**")
+        out.append("")
+        out += [f"- {l}" for l in mudancas_do_dia(amanha, mod_amanha, dif[0] if dif else None, ventos, True)]
+    return out
+
+
 def secao_vizinhos(e: pd.DataFrame) -> list[str]:
     out = []
     hoje = datetime.now(TZ).date()
@@ -480,21 +767,31 @@ def secao_vizinhos(e: pd.DataFrame) -> list[str]:
         linhas.append([dia.strftime("%d/%m")] + [fmt_num(s.get(dia, float("nan"))) for s in colunas.values()])
     out.append(tabela(["Dia"] + list(colunas), linhas))
     # pressão: Prefeitura x Viracopos
-    if not e.empty:
-        m = ler_fonte("metar_SBKP")
-        if not m.empty:
-            m["utc"] = pd.to_datetime(m["data_hora_utc"], utc=True).dt.floor("h")
-            mm = m.groupby("utc")["pressao_qnh_hpa"].mean()
-            pe = e.set_index(e["utc"].dt.floor("h"))["pressao_hpa"].groupby(level=0).mean()
-            j = pd.concat([pe, mm], axis=1, keys=["pref", "vcp"]).dropna()
-            j = j[j.index >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=30)]
-            if len(j) >= 24:
-                out.append("")
-                dif = (j["pref"] - j["vcp"]).mean()
-                out.append(f"Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, "
-                           f"{fmt_num(abs(dif))} hPa {'acima' if dif >= 0 else 'abaixo'} da de Viracopos "
-                           f"({fmt_int(len(j))} horas comparadas; correlação {fmt_num(j['pref'].corr(j['vcp']), 2)}).")
+    dp = diferenca_pressao(e)
+    if dp:
+        dif, n, corr = dp
+        out.append("")
+        out.append(f"Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, "
+                   f"{fmt_num(abs(dif))} hPa {'acima' if dif >= 0 else 'abaixo'} da de Viracopos "
+                   f"({fmt_int(n)} horas comparadas; correlação {fmt_num(corr, 2)}).")
     return out
+
+
+def diferenca_pressao(e: pd.DataFrame) -> tuple[float, int, float] | None:
+    """Diferença média de pressão Prefeitura − Viracopos nos últimos 30 dias (hPa, horas, correlação)."""
+    if e.empty:
+        return None
+    m = ler_fonte("metar_SBKP")
+    if m.empty:
+        return None
+    m["utc"] = pd.to_datetime(m["data_hora_utc"], utc=True).dt.floor("h")
+    mm = m.groupby("utc")["pressao_qnh_hpa"].mean()
+    pe = e.set_index(e["utc"].dt.floor("h"))["pressao_hpa"].groupby(level=0).mean()
+    j = pd.concat([pe, mm], axis=1, keys=["pref", "vcp"], sort=True).dropna()
+    j = j[j.index >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=30)]
+    if len(j) < 24:
+        return None
+    return float((j["pref"] - j["vcp"]).mean()), len(j), float(j["pref"].corr(j["vcp"]))
 
 
 def secao_fontes() -> list[str]:
@@ -548,6 +845,10 @@ def main() -> None:
         "**Agora:**",
         "",
         *secao_agora(X_reg, res, e),
+        "",
+        "## Hoje e amanhã",
+        "",
+        *secao_hoje_amanha(chuva_ref, e, agora),
         "",
         "## Como ler as tabelas",
         "",

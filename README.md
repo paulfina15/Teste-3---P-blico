@@ -1,6 +1,6 @@
 # Monitor da estação meteorológica de Louveira (SP)
 
-Coleta automática dos dados da [estação meteorológica da Prefeitura de Louveira](https://louveira.sp.gov.br/estacao-meteorologica) (marca Plugfield) e análise diária da chance de chuva. Roda só no GitHub Actions: não precisa de servidor, chave de API nem computador ligado.
+Coleta automática dos dados da [estação meteorológica da Prefeitura de Louveira](https://louveira.sp.gov.br/estacao-meteorologica) (marca Plugfield) e análise da chance de chuva, atualizada a cada 3 horas. Roda só no GitHub Actions: não precisa de servidor, chave de API nem computador ligado.
 
 > **Aviso:** o GitHub não garante o horário das execuções agendadas. Em horários de muito uso, a coleta "a cada 5 minutos" pode atrasar 10, 20 minutos ou mais, e algumas execuções são puladas. Como a página só mostra o valor do momento, leituras perdidas não podem ser recuperadas. Espere buracos no histórico.
 
@@ -18,13 +18,18 @@ Coleta automática dos dados da [estação meteorológica da Prefeitura de Louve
    - Quando a página não carrega, uma cópia dela (HTML e imagem) fica disponível por 3 dias como artefato da execução, para diagnóstico.
    - O commit só acontece quando há linha nova em `data/historico.csv` ou em `data/falhas.csv`. O Chromium fica em cache entre as execuções.
 
-2. **Análise de chuva** (`atualiza_regiao.py` + `analise_chuva.py`, workflow `.github/workflows/analise.yml`, uma vez por dia às 06:13)
+2. **Análise de chuva** (`atualiza_regiao.py` + `analise_chuva.py`, workflow `.github/workflows/analise.yml`, a cada 3 horas: 00h13, 03h13, 06h13 ... 21h13)
    - Atualiza o histórico público da região em `data/historico_regiao/` (veja o [LEIA-ME](data/historico_regiao/LEIA-ME.md)):
      - METAR do aeroporto de Viracopos;
      - pluviômetros do CEMADEN, IAC e ANA perto de Louveira;
      - estações do INMET em Bragança Paulista e Barueri;
      - reanálise ERA5 e previsões arquivadas do Open-Meteo.
    - Gera `analise/relatorio.md` com:
+     - **Hoje e amanhã:** a chance de chuva em cada período do dia (madrugada, manhã, tarde e noite) e no dia todo de amanhã. Junta três fontes:
+       - a previsão do Open-Meteo;
+       - quanto choveu de fato quando ele previu uma quantidade parecida, conferido nos pluviômetros desde 2022;
+       - a fração dos 122 cenários dos conjuntos ECMWF, GFS e ICON que mostram chuva.
+       Traz também a chuva prevista por seis modelos, as medições previstas a cada 3 horas (temperatura, umidade, pressão, vento, céu) e um resumo do que muda ao longo do dia;
      - a chance de chover nas próximas 3, 6 e 12 horas para cada condição, comparada com a chance normal dos mesmos meses e horários. As condições são: pressão caindo ou subindo em 3 h e em 24 h, direção do vento em 8 setores, vento e rajada fortes, umidade alta ou subindo, queda de temperatura e combinações de duas delas;
      - quantas vezes cada condição aconteceu e se a amostra basta para concluir algo;
      - quanto histórico a estação da Prefeitura ainda precisa juntar para ter conclusões próprias;
@@ -38,7 +43,7 @@ Coleta automática dos dados da [estação meteorológica da Prefeitura de Louve
 | `data/historico.csv` | Uma linha por leitura da estação da Prefeitura |
 | `data/falhas.csv` | Falhas de coleta (data e hora, tipo, detalhe) |
 | `data/historico_regiao/` | Histórico público da região (ver o LEIA-ME da pasta) |
-| `analise/relatorio.md` | Relatório diário de chuva |
+| `analise/relatorio.md` | Relatório de chuva (atualizado a cada 3 horas) |
 | `analise/fontes.json` | Resultado da última atualização de cada fonte regional |
 
 Colunas de `data/historico.csv`:
@@ -75,5 +80,5 @@ python analise_chuva.py     # gera analise/relatorio.md
   - o GitHub só agenda workflows da branch principal (`main`);
   - em repositório público, desativa o agendamento depois de 60 dias sem atividade. Os commits da própria coleta contam como atividade; se a coleta parar por muito tempo, reative em **Actions**.
 - **Cadência real:** cerca de 250 commits por dia, um por leitura nova.
-- **Mudanças na página:** se a Prefeitura ou a Plugfield mudarem a página ou o widget, o coletor passa a registrar `sem_dados`. O relatório diário mostra a hora da última leitura gravada e avisa quando ela tem mais de 3 horas.
-- **O que a análise mede:** associação estatística, não previsão. A chuva varia muito em poucos quilômetros, e o histórico regional vem de lugares a até 20 km da estação.
+- **Mudanças na página:** se a Prefeitura ou a Plugfield mudarem a página ou o widget, o coletor passa a registrar `sem_dados`. O relatório mostra a hora da última leitura gravada e avisa quando ela tem mais de 3 horas.
+- **O que a análise mede:** a seção "Hoje e amanhã" é previsão, ajustada pelo histórico de acertos do Open-Meteo; o resto do relatório é associação estatística, não previsão. A chuva varia muito em poucos quilômetros, e o histórico regional vem de lugares a até 20 km da estação.
