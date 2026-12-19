@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 19/12/2026 18:05 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 19/12/2026 18:39 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,12 +10,12 @@ Gerado em 19/12/2026 18:05 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 19/12 17:00: Pressão subindo em 3 h (chance histórica em 6 h: 18%, normal 13%); Pressão subindo em 24 h (chance histórica em 6 h: 12%, normal 12%); Vento de sul (chance histórica em 6 h: 14%, normal 13%); Umidade alta (chance histórica em 6 h: 23%, normal 12%); Umidade subindo (chance histórica em 6 h: 11%, normal 11%).
-- estação da Prefeitura, 19/12 17:00: Vento de norte (chance histórica em 6 h: 22%, normal 14%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+- Viracopos, 19/12 18:00: Pressão subindo em 3 h (chance histórica em 6 h: 18%, normal 13%); Vento de leste (chance histórica em 6 h: 10%, normal 11%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
+- estação da Prefeitura, 19/12 18:00: Vento de sul (chance histórica em 6 h: 14%, normal 13%); Umidade alta (chance histórica em 6 h: 23%, normal 12%).
 
 ## Hoje e amanhã
 
-Previsão do Open-Meteo para Louveira baixada às 18:05. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
+Previsão do Open-Meteo para Louveira baixada às 18:39. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
 
 | Período | Open-Meteo prevê | Normal (nov–jan) | Quando previu isso, choveu | Cenários com chuva | Estimativa |
 |---|---|---|---|---|---|
@@ -35,12 +35,12 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 | Período | ECMWF (Europa) | GFS (EUA) | ICON (Alemanha) | UKMO (Reino Unido) | Météo-France | JMA (Japão) |
 |---|---|---|---|---|---|---|
-| Hoje, 18h–24h (noite) | 2,1 | 2,6 | 1,2 | 0,0 | 9,9 | 1,1 |
-| Amanhã, 0h–6h (madrugada) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,9 |
-| Amanhã, 6h–12h (manhã) | 0,0 | 0,0 | 0,0 | 0,4 | 0,3 | 2,1 |
-| Amanhã, 12h–18h (tarde) | 5,9 | 0,0 | 0,2 | 9,8 | 0,2 | 4,6 |
-| Amanhã, 18h–24h (noite) | 0,5 | 6,5 | 4,8 | 1,1 | 0,0 | 2,2 |
-| **Amanhã, dia todo** | 6,4 | 6,5 | 5,0 | 11,3 | 0,8 | 9,8 |
+| Hoje, 18h–24h (noite) | 2,1 | 2,6 | 1,2 | 0,0 | 9,9 | 1,3 |
+| Amanhã, 0h–6h (madrugada) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,1 |
+| Amanhã, 6h–12h (manhã) | 0,0 | 0,0 | 0,0 | 0,0 | 0,3 | 0,4 |
+| Amanhã, 12h–18h (tarde) | 5,9 | 0,0 | 0,2 | 15,6 | 0,2 | 2,7 |
+| Amanhã, 18h–24h (noite) | 0,5 | 6,5 | 4,8 | 0,2 | 0,0 | 4,1 |
+| **Amanhã, dia todo** | 6,4 | 6,5 | 5,0 | 15,8 | 0,8 | 7,4 |
 
 **Medições previstas (a cada 3 h):**
 
@@ -62,15 +62,15 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 - **Temperatura:** mínima de 21,1 °C às 23h e máxima de 21,9 °C às 18h.
 - **Umidade:** de 97% (às 18h) a 98%.
 - **Pressão:** 1014,0 hPa no início e 1015,4 hPa no fim; máxima 1015,6 às 22h, mínima 1014,0 às 18h. A estação da Prefeitura costuma marcar 2,2 hPa a mais.
-- **Vento:** predominante de norte, até 12 km/h, rajadas de até 36 km/h às 18h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,5 km/h em Viracopos.
+- **Vento:** predominante de norte, até 12 km/h, rajadas de até 36 km/h às 18h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,4 km/h em Viracopos.
 - **Instabilidade (CAPE):** até 1.030 J/kg às 19h — ar um pouco instável.
 
 **O que muda amanhã (20/12):**
 
-- **Temperatura:** mínima de 20,1 °C às 4h e máxima de 29,2 °C às 13h; cai 4,1 °C em 2 h até as 15h (os modelos dão máxima entre 26,6 e 30,5 °C).
+- **Temperatura:** mínima de 20,1 °C às 4h e máxima de 29,2 °C às 13h; cai 4,1 °C em 2 h até as 15h (os modelos dão máxima entre 27,3 e 30,5 °C).
 - **Umidade:** de 66% (às 13h) a 98%; pode haver neblina por volta das 0h (ar saturado, céu aberto e pouco vento).
 - **Pressão:** 1014,9 hPa no início e 1017,1 hPa no fim; máxima 1017,2 às 22h, mínima 1014,2 às 2h. Variação normal do dia (sobe de manhã, cai à tarde, sobe à noite). A estação da Prefeitura costuma marcar 2,2 hPa a mais.
-- **Vento:** predominante de noroeste, até 16 km/h, rajadas de até 39 km/h às 15h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,5 km/h em Viracopos.
+- **Vento:** predominante de noroeste, até 16 km/h, rajadas de até 39 km/h às 15h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,4 km/h em Viracopos.
 - **Instabilidade (CAPE):** até 2.570 J/kg às 13h — ar muito instável, favorece trovoadas fortes com rajadas.
 - **Sol:** mais forte por volta das 13h (até 978 W/m²).
 
@@ -85,7 +85,7 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 ## 1. Histórico regional (já permite conclusões)
 
-Período: 01/2015 a 12/2026, 95.025 horas em 4.308 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
+Período: 01/2015 a 12/2026, 95.026 horas em 4.308 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
 
 Chance normal de chover, partindo de uma hora sem chuva: 7% em 3 h, 12% em 6 h, 20% em 12 h.
 
@@ -99,7 +99,7 @@ Vento forte = a partir de 24 km/h (os 10% maiores do aeroporto). Rajada forte = 
 | Pressão subindo em 3 h | 8.029 h · 3.064 dias | 13% / 8% ▲ | 18% / 13% ▲ | 26% / 21% ▲ |
 | Pressão caindo em 24 h | 9.170 h · 1.378 dias | 9% / 7% ▲ | 17% / 12% ▲ | 27% / 19% ▲ |
 | Pressão subindo em 24 h | 9.948 h · 1.305 dias | 8% / 7% ≈ | 12% / 12% ≈ | 18% / 19% ≈ |
-| Vento de norte | 10.424 h · 2.537 dias | 12% / 8% ▲ | 22% / 14% ▲ | 35% / 23% ▲ |
+| Vento de norte | 10.425 h · 2.537 dias | 12% / 8% ▲ | 22% / 14% ▲ | 35% / 23% ▲ |
 | Vento de nordeste | 5.092 h · 2.212 dias | 11% / 7% ▲ | 17% / 12% ▲ | 30% / 21% ▲ |
 | Vento de leste | 14.541 h · 3.542 dias | 6% / 7% ≈ | 10% / 11% ≈ | 18% / 19% ▼ |
 | Vento de sudeste | 40.093 h · 3.900 dias | 4% / 7% ▼ | 7% / 11% ▼ | 12% / 19% ▼ |
@@ -107,7 +107,7 @@ Vento forte = a partir de 24 km/h (os 10% maiores do aeroporto). Rajada forte = 
 | Vento de sudoeste | 3.438 h · 1.735 dias | 13% / 9% ▲ | 19% / 14% ▲ | 26% / 21% ▲ |
 | Vento de oeste | 5.322 h · 2.113 dias | 13% / 10% ▲ | 20% / 16% ▲ | 28% / 23% ▲ |
 | Vento de noroeste | 4.847 h · 2.015 dias | 12% / 9% ▲ | 21% / 16% ▲ | 31% / 23% ▲ |
-| Vento forte | 12.860 h · 2.422 dias | 6% / 8% ▼ | 9% / 12% ▼ | 13% / 19% ▼ |
+| Vento forte | 12.861 h · 2.422 dias | 6% / 8% ▼ | 9% / 12% ▼ | 13% / 19% ▼ |
 | Rajada forte | 577 h · 430 dias | 26% / 9% ▲ | 31% / 15% ▲ | 36% / 22% ▲ |
 | Umidade alta | 17.411 h · 2.987 dias | 16% / 7% ▲ | 23% / 12% ▲ | 34% / 21% ▲ |
 | Umidade subindo | 18.877 h · 4.012 dias | 7% / 7% ≈ | 11% / 11% ≈ | 16% / 18% ▼ |
@@ -141,10 +141,10 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-102 leituras de 15/12/2026 08:32 a 19/12/2026 17:11 (4,4 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+103 leituras de 15/12/2026 08:32 a 19/12/2026 18:08 (4,4 dias; cerca de 9% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
 Falhas registradas nos últimos 7 dias: valor_faltando: 38, sem_dados: 19.
 
-Chuva conhecida hora a hora (choveu ou não): 68 de 106 horas (64%). Horas sem leitura contam quando o acumulado do ano mostra que não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.
+Chuva conhecida hora a hora (choveu ou não): 68 de 107 horas (64%). Horas sem leitura contam quando o acumulado do ano mostra que não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.
 
 ### Quanto histórico ainda falta
 
@@ -179,8 +179,8 @@ Previsões desde 12/2021.
 | Janela | Horas comparadas | Choveu quando previu | Choveu quando não previu | Chuvas que ela previu | Alarmes falsos | Melhor condição do histórico |
 |---|---|---|---|---|---|---|
 | 3 h | 39.338 | 30% | 5% | 56% | 70% | Rajada forte: 26% |
-| 6 h | 39.316 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
-| 12 h | 39.251 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
+| 6 h | 39.317 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
+| 12 h | 39.252 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
 
 **Previsão do Open-Meteo para as próximas 12 h:** 4,3 mm no total, probabilidade máxima de 94% (às 18:00).
 
@@ -203,18 +203,18 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 | 16/12 | 76,5 | 0,2 | 7,2 | 24,0 | 59,8 |
 | 17/12 | 0,3 | 0,4 | 4,8 | 0,2 | 0,0 |
 | 18/12 | 3,0 | 0,2 | 4,0 | 2,2 | 1,6 |
-| 19/12 | 15,0 | 0,2 | 1,6 | 12,4 | 31,2 |
+| 19/12 | 15,0 | 0,2 | 1,6 | 20,2 | 31,2 |
 
-Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,2 hPa acima da de Viracopos (75 horas comparadas; correlação 0,50).
+Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,2 hPa acima da de Viracopos (76 horas comparadas; correlação 0,50).
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-19 18:05-03:00.
+Última atualização: 2026-12-19 18:39-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 0 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 3 horas novas |
+| METAR Viracopos (IEM) | ok | 1 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 2 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
