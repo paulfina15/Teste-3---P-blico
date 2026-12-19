@@ -594,9 +594,16 @@ def fmt_aprox(x: float) -> str:
     return "–" if x is None or math.isnan(x) else f"{round(20 * x) * 5:.0f}%"
 
 
+def proxima_hora(agora: datetime) -> datetime:
+    """Primeira hora cheia que ainda está toda pela frente (18h39 -> 19h; 18h00 -> 18h), sem fuso."""
+    h = agora.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    return h if agora.replace(tzinfo=None) == h else h + timedelta(hours=1)
+
+
 def periodos(agora: datetime) -> list[tuple[str, datetime, datetime, int | None]]:
-    """Períodos de hoje que ainda não acabaram, os quatro de amanhã e o dia todo de amanhã."""
-    h0 = agora.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    """Períodos de hoje que ainda não acabaram (a partir da próxima hora cheia), os quatro de amanhã
+    e o dia todo de amanhã."""
+    h0 = proxima_hora(agora)
     hoje = datetime.combine(agora.date(), datetime.min.time())
     amanha = hoje + timedelta(days=1)
     out = []
@@ -739,7 +746,9 @@ def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dado
                 celulas.append(fmt_num(wm[col].sum()) if col in wm and wm[col].notna().all() else "–")
             linhas_mod.append([rotulo] + celulas)
     n_cen = chance_cenarios(cen, *periodos(agora)[-1][1:3])
-    out.append(f"Previsão do Open-Meteo para Louveira baixada às {agora:%H:%M}. Em cada célula com dois números: "
+    inicio_hoje = (f"os períodos de hoje começam às {proxima_hora(agora).hour}h, a próxima hora cheia"
+                   if proxima_hora(agora).date() == agora.date() else "o dia de hoje já terminou")
+    out.append(f"Previsão do Open-Meteo para Louveira baixada às {agora:%H:%M}; {inicio_hoje}. Em cada célula com dois números: "
                f"chance de chover (pelo menos {fmt_num(LIMIAR_CHUVA_MM)} mm) · chance de passar de {LIMIAR_FORTE_MM} mm.")
     out.append("")
     out.append(tabela(["Período", "Open-Meteo prevê", f"Normal ({epoca})", "Quando previu isso, choveu",
@@ -760,7 +769,7 @@ def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dado
         out.append(tabela(["Período"] + list(OM_MODELOS.values()), linhas_mod))
 
     # 2) medições hora a hora (a cada 3 h)
-    h0 = agora.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    h0 = proxima_hora(agora)
     hoje = datetime.combine(agora.date(), datetime.min.time())
     linhas = []
     for hora in p.index[(p.index >= h0) & (p.index < hoje + timedelta(days=2)) & (p.index.hour % 3 == 0)]:
