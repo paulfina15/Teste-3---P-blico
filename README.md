@@ -29,6 +29,7 @@ Coleta automática dos dados da [estação meteorológica da Prefeitura de Louve
        - a previsão do Open-Meteo;
        - quanto choveu de fato quando ele previu uma quantidade parecida, conferido nos pluviômetros desde 2022;
        - a fração dos 122 cenários dos conjuntos ECMWF, GFS e ICON que mostram chuva.
+       Mostra em destaque o aviso meteorológico do INMET para Louveira, quando houver, e traz a previsão oficial do INMET (manhã, tarde e noite), a do CPTEC/INPE e a previsão de aviação (TAF) do aeroporto de Viracopos traduzida para o horário de Brasília.
        Traz também a chuva prevista por seis modelos, as medições previstas a cada 3 horas (temperatura, umidade, pressão, vento, céu) e um resumo do que muda ao longo do dia;
      - a chance de chover nas próximas 3, 6 e 12 horas para cada condição, comparada com a chance normal dos mesmos meses e horários. As condições são: pressão caindo ou subindo em 3 h e em 24 h, direção do vento em 8 setores, vento e rajada fortes, umidade alta ou subindo, queda de temperatura e combinações de duas delas;
      - quantas vezes cada condição aconteceu e se a amostra basta para concluir algo;

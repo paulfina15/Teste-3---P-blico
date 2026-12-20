@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from atualiza_regiao import OM_MODELOS, TZ, ler_fonte, previsao_hoje_amanha, previsao_proximas_horas
+from atualiza_regiao import OM_MODELOS, TZ, ler_fonte, outras_previsoes, previsao_hoje_amanha, previsao_proximas_horas
 
 RAIZ = Path(__file__).resolve().parent
 HISTORICO = RAIZ / "data" / "historico.csv"
@@ -703,16 +703,106 @@ def mudancas_do_dia(p: pd.DataFrame, modelos: pd.DataFrame, dif_pressao: float |
     return out
 
 
-def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dados: dict | None = None) -> list[str]:
+COR_SEVERIDADE = {"Perigo Potencial": "amarelo", "Perigo": "laranja", "Grande Perigo": "vermelho"}
+
+
+def fmt_data_hora(txt: str | None) -> str:
+    try:
+        return datetime.fromisoformat(str(txt)).strftime("%d/%m %Hh%M")
+    except ValueError:
+        return str(txt)
+
+
+def linhas_avisos(fontes: dict) -> list[str]:
+    avisos = fontes.get("avisos")
+    if isinstance(avisos, dict):
+        return [f"Avisos do INMET indisponíveis agora ({avisos.get('erro', '')[:80]})."]
+    if not avisos:
+        return ["Sem aviso meteorológico do INMET para Louveira agora."]
+    out = []
+    for w in avisos:
+        cor = COR_SEVERIDADE.get(w.get("severidade"), "")
+        riscos = " ".join(w.get("riscos") or [])
+        out.append(f"> ⚠ **Aviso do INMET para Louveira: {w.get('descricao')} — {w.get('severidade')}"
+                   f"{f' ({cor})' if cor else ''}**, de {fmt_data_hora(w.get('inicio'))} a {fmt_data_hora(w.get('fim'))}. {riscos}")
+        out.append("")
+    return out[:-1]
+
+
+def linhas_outras_previsoes(fontes: dict, agora: datetime) -> list[str]:
+    out = ["**Outras previsões:**", ""]
+    hoje, amanha = agora.date(), agora.date() + timedelta(days=1)
+    nome_dia = {hoje: "Hoje", amanha: "Amanhã"}
+    inmet = fontes.get("inmet")
+    if isinstance(inmet, list) and inmet:
+        dias = {}
+        for x in inmet:
+            try:
+                d = datetime.strptime(x["dia"], "%d/%m/%Y").date()
+            except (TypeError, ValueError):
+                continue
+            if d in nome_dia:
+                dias.setdefault(d, {})[x["periodo"]] = x
+        linhas = []
+        for d, per in dias.items():
+            qualquer = next(iter(per.values()))
+            celulas = [(per.get(p) or per.get("dia") or {}).get("resumo") or "–" for p in ("manhã", "tarde", "noite")]
+            vento = ", ".join(dict.fromkeys(str((per.get(p) or {}).get("dir_vento") or "").replace("W", "O").replace("E", "L")
+                                            for p in ("manhã", "tarde", "noite") if per.get(p)))
+            linhas.append([f"{nome_dia[d]} ({d:%d/%m})", *celulas, f"{qualquer.get('temp_min')}–{qualquer.get('temp_max')} °C",
+                           f"{vento} {str(qualquer.get('int_vento') or '').lower()}".strip()])
+        if linhas:
+            out.append("INMET (previsão oficial para Louveira):")
+            out.append("")
+            out.append(tabela(["Dia", "Manhã", "Tarde", "Noite", "Mín–máx", "Vento"], linhas))
+            out.append("")
+    elif isinstance(inmet, dict):
+        out += [f"INMET: previsão indisponível agora ({inmet.get('erro', '')[:80]}).", ""]
+    cptec = fontes.get("cptec")
+    if isinstance(cptec, list) and cptec:
+        partes = []
+        for x in cptec:
+            try:
+                d = datetime.strptime(x["dia"], "%Y-%m-%d").date()
+            except (TypeError, ValueError):
+                continue
+            if d in nome_dia:
+                partes.append(f"{nome_dia[d].lower()} {x['texto']}, {x['minima']}–{x['maxima']} °C")
+        if partes:
+            out += ["CPTEC/INPE: " + "; ".join(partes) + ".", ""]
+    elif isinstance(cptec, dict):
+        out += [f"CPTEC/INPE: previsão indisponível agora ({cptec.get('erro', '')[:80]}).", ""]
+    taf = fontes.get("taf")
+    if isinstance(taf, dict) and taf.get("frases"):
+        out.append("Previsão de aviação do aeroporto de Viracopos (TAF), em horário de Brasília:")
+        out.append("")
+        out += [f"- {fr}" for fr in taf["frases"]]
+        out.append("")
+        out.append("Texto original: `" + " ".join(taf["raw"].split()) + "`")
+        out.append("")
+    elif isinstance(taf, dict) and taf.get("erro"):
+        out += [f"TAF de Viracopos indisponível agora ({taf['erro'][:80]}).", ""]
+    return out[:-1] if out[-1] == "" else out
+
+
+def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dados: dict | None = None,
+                      fontes: dict | None = None) -> list[str]:
+    if fontes is None:
+        try:
+            fontes = outras_previsoes(agora)
+        except Exception as erro:
+            fontes = {"avisos": {"erro": str(erro)}}
+    topo = linhas_avisos(fontes) + [""]
+    outras = linhas_outras_previsoes(fontes, agora)
     try:
         dados = dados or previsao_hoje_amanha(agora.date())
     except Exception as erro:
-        return [f"Previsão indisponível agora ({type(erro).__name__}: {str(erro)[:120]})."]
+        return topo + [f"Previsão do Open-Meteo indisponível agora ({type(erro).__name__}: {str(erro)[:120]}).", ""] + outras
     p, mod, cen = dados["principal"], dados.get("modelos", pd.DataFrame()), dados.get("cenarios", pd.DataFrame())
     calib = calibracao_openmeteo(chuva_h)
     mes = agora.month
     epoca = "–".join(MESES[m - 1] for m in meses_vizinhos(mes)[::2])
-    out = []
+    out = list(topo)
 
     # 1) chance de chuva por período
     linhas, linhas_mod = [], []
@@ -767,6 +857,9 @@ def secao_hoje_amanha(chuva_h: pd.Series, e: pd.DataFrame, agora: datetime, dado
         out.append("Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é grande:")
         out.append("")
         out.append(tabela(["Período"] + list(OM_MODELOS.values()), linhas_mod))
+    if len(outras) > 2:
+        out.append("")
+        out += outras
 
     # 2) medições hora a hora (a cada 3 h)
     h0 = proxima_hora(agora)
