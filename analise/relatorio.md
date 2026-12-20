@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 20/12/2026 12:28 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 20/12/2026 12:45 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -17,7 +17,7 @@ Gerado em 20/12/2026 12:28 (horário de Brasília) por `analise_chuva.py`.
 
 > ⚠ **Aviso do INMET para Louveira: Tempestade — Perigo Potencial (amarelo)**, de 20/12 08h40 a 20/12 23h59. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.
 
-Previsão do Open-Meteo para Louveira baixada às 12:28; os períodos de hoje começam às 13h, a próxima hora cheia. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
+Previsão do Open-Meteo para Louveira baixada às 12:45; os períodos de hoje começam às 13h, a próxima hora cheia. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
 
 | Período | Open-Meteo prevê | Normal (nov–jan) | Quando previu isso, choveu | Cenários com chuva | Estimativa |
 |---|---|---|---|---|---|
@@ -112,7 +112,7 @@ Texto original: `TAF SBKP 201630Z 2018/2118 18005KT 9999 FEW030 TN20/2108Z TX29/
 
 ## 1. Histórico regional (já permite conclusões)
 
-Período: 01/2015 a 12/2026, 95.039 horas em 4.309 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
+Período: 01/2015 a 12/2026, 95.040 horas em 4.309 dias. Condições medidas no aeroporto de Viracopos (≈20 km). Chuva medida em: Louveira (Delegacia de Policia) (71%), Jundiaí - SP (19%), Jundiaí (Fazenda Grande) (6%), Vinhedo (Casa de Agricultura) (3%), Jundiaí (Jardim Florestal) (1%).
 
 Chance normal de chover, partindo de uma hora sem chuva: 7% em 3 h, 12% em 6 h, 20% em 12 h.
 
@@ -125,8 +125,8 @@ Vento forte = a partir de 24 km/h (os 10% maiores do aeroporto). Rajada forte = 
 | Pressão caindo em 3 h | 8.851 h · 3.312 dias | 9% / 8% ▲ | 16% / 13% ▲ | 26% / 21% ▲ |
 | Pressão subindo em 3 h | 8.034 h · 3.066 dias | 13% / 8% ▲ | 18% / 13% ▲ | 26% / 21% ▲ |
 | Pressão caindo em 24 h | 9.170 h · 1.378 dias | 9% / 7% ▲ | 17% / 12% ▲ | 27% / 19% ▲ |
-| Pressão subindo em 24 h | 9.948 h · 1.305 dias | 8% / 7% ≈ | 12% / 12% ≈ | 18% / 19% ≈ |
-| Vento de norte | 10.428 h · 2.538 dias | 12% / 8% ▲ | 22% / 14% ▲ | 35% / 23% ▲ |
+| Pressão subindo em 24 h | 9.949 h · 1.306 dias | 8% / 7% ≈ | 12% / 12% ≈ | 18% / 19% ≈ |
+| Vento de norte | 10.429 h · 2.538 dias | 12% / 8% ▲ | 22% / 14% ▲ | 35% / 23% ▲ |
 | Vento de nordeste | 5.097 h · 2.213 dias | 11% / 7% ▲ | 17% / 12% ▲ | 30% / 21% ▲ |
 | Vento de leste | 14.543 h · 3.544 dias | 6% / 7% ≈ | 10% / 11% ≈ | 18% / 19% ▼ |
 | Vento de sudeste | 40.095 h · 3.901 dias | 4% / 7% ▼ | 7% / 11% ▼ | 12% / 19% ▼ |
@@ -182,7 +182,7 @@ Para tirar conclusão, cada condição precisa de pelo menos 30 horas em 10 dias
 | Pressão caindo em 3 h | 0 h · 0 dias · 0 com chuva | ≈ 16 dias |
 | Pressão subindo em 3 h | 0 h · 0 dias · 0 com chuva | ≈ 17 dias |
 | Pressão caindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 32 dias |
-| Pressão subindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 34 dias |
+| Pressão subindo em 24 h | 0 h · 0 dias · 0 com chuva | ≈ 33 dias |
 | Vento de norte | 1 h · 1 dias · 1 com chuva | ≈ 16 dias |
 | Vento de nordeste | 1 h · 1 dias · 0 com chuva | ≈ 25 dias |
 | Vento de leste | 0 h · 0 dias · 0 com chuva | ≈ 15 dias |
@@ -205,9 +205,9 @@ Previsões desde 12/2021.
 
 | Janela | Horas comparadas | Choveu quando previu | Choveu quando não previu | Chuvas que ela previu | Alarmes falsos | Melhor condição do histórico |
 |---|---|---|---|---|---|---|
-| 3 h | 39.351 | 30% | 5% | 55% | 70% | Rajada forte: 26% |
+| 3 h | 39.352 | 30% | 5% | 55% | 70% | Rajada forte: 26% |
 | 6 h | 39.331 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
-| 12 h | 39.265 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
+| 12 h | 39.266 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
 
 **Previsão do Open-Meteo para as próximas 12 h:** 3,1 mm no total, probabilidade máxima de 82% (às 17:00).
 
@@ -236,12 +236,12 @@ Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média,
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-20 12:28-03:00.
+Última atualização: 2026-12-20 12:44-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 3 observações novas |
-| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 6 horas novas |
+| METAR Viracopos (IEM) | ok | 0 observações novas |
+| Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 2 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |
 | INMET A744/A755 | ok | sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT) |
