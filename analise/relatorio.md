@@ -1,6 +1,6 @@
 # Análise de chuva – Louveira (SP)
 
-Gerado em 21/12/2026 10:09 (horário de Brasília) por `analise_chuva.py`.
+Gerado em 21/12/2026 13:06 (horário de Brasília) por `analise_chuva.py`.
 
 ## Resumo
 
@@ -10,8 +10,7 @@ Gerado em 21/12/2026 10:09 (horário de Brasília) por `analise_chuva.py`.
 
 **Agora:**
 
-- Viracopos, 21/12 09:00: Vento de norte (chance histórica em 6 h: 22%, normal 14%).
-- estação da Prefeitura, 21/12 09:00: Vento de sul (chance histórica em 6 h: 13%, normal 13%).
+- estação da Prefeitura, 21/12 11:00: Vento de oeste (chance histórica em 6 h: 20%, normal 16%).
 
 ## Hoje e amanhã
 
@@ -19,18 +18,19 @@ Gerado em 21/12/2026 10:09 (horário de Brasília) por `analise_chuva.py`.
 
 > ⚠ **Aviso do INMET para Louveira: Tempestade — Perigo Potencial (amarelo)**, de 22/12 00h00 a 22/12 23h59. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.
 
-Previsão do Open-Meteo para Louveira baixada às 10:09; os períodos de hoje começam às 11h, a próxima hora cheia. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
+> ⚠ **Aviso do INMET para Louveira: Tempestade — Perigo Potencial (amarelo)**, de 23/12 00h00 a 23/12 23h59. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.
+
+Previsão do Open-Meteo para Louveira baixada às 13:06; os períodos de hoje começam às 14h, a próxima hora cheia. Em cada célula com dois números: chance de chover (pelo menos 0,2 mm) · chance de passar de 5 mm.
 
 | Período | Open-Meteo prevê | Normal (nov–jan) | Quando previu isso, choveu | Cenários com chuva | Estimativa |
 |---|---|---|---|---|---|
-| Hoje, 11h–12h (manhã) | 0,0 mm (prob. até 9%) | 10% | 4% · 0% (344 dias) | 18% · 0% | **10% · 0%** |
-| Hoje, 12h–18h (tarde) | 0,0 mm (prob. até 43%) | 32% | 4% · 1% (138 dias) | 64% · 3% | **35% · 0%** |
-| Hoje, 18h–24h (noite) | 0,0 mm (prob. até 47%) | 35% | 11% · 4% (251 dias) | 48% · 7% | **30% · 5%** |
-| Amanhã, 0h–6h (madrugada) | 0,0 mm (prob. até 6%) | 26% | 10% · 2% (319 dias) | 19% · 0% | **15% · 0%** |
-| Amanhã, 6h–12h (manhã) | 0,0 mm (prob. até 12%) | 23% | 6% · 0% (254 dias) | 30% · 0% | **20% · 0%** |
-| Amanhã, 12h–18h (tarde) | 0,2 mm, mais às 16h (prob. até 40%) | 32% | 24% · 5% (122 dias) | 68% · 10% | **45% · 5%** |
-| Amanhã, 18h–24h (noite) | 0,0 mm (prob. até 39%) | 35% | 11% · 4% (251 dias) | 47% · 3% | **30% · 5%** |
-| **Amanhã, dia todo** | 0,2 mm, mais às 16h (prob. até 40%) | 56% | 29% · 12% (90 dias) | 79% · 20% | **55% · 15%** |
+| Hoje, 14h–18h (tarde) | 0,0 mm (prob. até 37%) | 29% | 4% · 1% (169 dias) | 53% · 2% | **30% · 0%** |
+| Hoje, 18h–24h (noite) | 0,0 mm (prob. até 41%) | 35% | 11% · 4% (251 dias) | 46% · 4% | **30% · 5%** |
+| Amanhã, 0h–6h (madrugada) | 0,0 mm (prob. até 6%) | 26% | 10% · 2% (319 dias) | 18% · 0% | **15% · 0%** |
+| Amanhã, 6h–12h (manhã) | 0,0 mm (prob. até 6%) | 23% | 7% · 0% (255 dias) | 32% · 0% | **20% · 0%** |
+| Amanhã, 12h–18h (tarde) | 0,2 mm, mais às 16h (prob. até 59%) | 32% | 24% · 5% (122 dias) | 80% · 11% | **50% · 10%** |
+| Amanhã, 18h–24h (noite) | 0,0 mm (prob. até 59%) | 35% | 11% · 4% (251 dias) | 54% · 6% | **30% · 5%** |
+| **Amanhã, dia todo** | 0,2 mm, mais às 16h (prob. até 59%) | 56% | 29% · 12% (90 dias) | 86% · 24% | **55% · 20%** |
 
 - **Normal:** quantas vezes choveu nessas horas do dia em nov–jan, nos dias com previsão arquivada (desde 2022).
 - **Quando previu isso, choveu:** nos dias da mesma época em que o Open-Meteo previu uma quantidade parecida para as mesmas horas, quanto choveu de fato no pluviômetro de referência. O arquivo guarda previsões de curto prazo; para amanhã o acerto tende a ser um pouco menor. **?** = menos de 15 dias parecidos (não entra na estimativa).
@@ -41,14 +41,13 @@ Chuva prevista por modelo (mm). Quando eles discordam muito, a incerteza é gran
 
 | Período | ECMWF (Europa) | GFS (EUA) | ICON (Alemanha) | UKMO (Reino Unido) | Météo-France | JMA (Japão) |
 |---|---|---|---|---|---|---|
-| Hoje, 11h–12h (manhã) | 0,0 | 0,0 | 0,1 | 0,0 | 0,0 | 0,0 |
-| Hoje, 12h–18h (tarde) | 0,3 | 0,0 | 0,0 | 0,0 | 0,0 | -0,0 |
-| Hoje, 18h–24h (noite) | 0,1 | 1,3 | 0,0 | 0,0 | 0,0 | -0,1 |
-| Amanhã, 0h–6h (madrugada) | 0,0 | 0,2 | 0,0 | 0,0 | 0,0 | 0,0 |
-| Amanhã, 6h–12h (manhã) | 0,1 | 1,3 | 0,0 | 0,1 | 0,3 | 0,0 |
+| Hoje, 14h–18h (tarde) | 0,3 | 0,0 | 0,0 | 0,0 | 0,0 | 0,2 |
+| Hoje, 18h–24h (noite) | 0,1 | 1,3 | 0,0 | 0,0 | 0,0 | 0,4 |
+| Amanhã, 0h–6h (madrugada) | 0,0 | 0,2 | 0,0 | 0,0 | 0,0 | 0,1 |
+| Amanhã, 6h–12h (manhã) | 0,1 | 1,3 | 0,0 | 0,1 | 0,3 | -0,0 |
 | Amanhã, 12h–18h (tarde) | 0,5 | 3,8 | 1,3 | 0,3 | 0,3 | 0,0 |
-| Amanhã, 18h–24h (noite) | 0,2 | 1,4 | 2,3 | 0,0 | 0,0 | 0,0 |
-| **Amanhã, dia todo** | 0,8 | 6,7 | 3,6 | 0,4 | 0,6 | 0,1 |
+| Amanhã, 18h–24h (noite) | 0,2 | 1,4 | 2,3 | 0,0 | 0,0 | 0,2 |
+| **Amanhã, dia todo** | 0,8 | 6,7 | 3,6 | 0,4 | 0,6 | 0,3 |
 
 **Outras previsões:**
 
@@ -57,7 +56,7 @@ INMET (previsão oficial para Louveira):
 | Dia | Manhã | Tarde | Noite | Mín–máx | Vento |
 |---|---|---|---|---|---|
 | Hoje (21/12) | Muitas nuvens com pancadas de chuva isoladas | Muitas nuvens com pancadas de chuva e trovoadas isoladas | Muitas nuvens com chuva isolada | 22–29 °C | NO-N, NO-O, L-NL fracos |
-| Amanhã (22/12) | Muitas nuvens | Encoberto com chuvisco | Encoberto | 22–30 °C | L-NL, O-NO, L-O fracos |
+| Amanhã (22/12) | Muitas nuvens | Muitas nuvens com pancadas de chuva isoladas | Muitas nuvens | 22–30 °C | L-NL, O-NO, L-O fracos |
 
 CPTEC/INPE: hoje chuva, 20–32 °C; amanhã chuvas isoladas, 21–32 °C.
 
@@ -77,25 +76,24 @@ Texto original: `TAF SBKP 210900Z 2112/2212 05003KT 9999 FEW030 TX29/2117Z TN20/
 
 | Hora | Temperatura | Umidade | Pressão (hPa) | Vento (rajada) km/h | Céu | Chuva nas 3 h seguintes · prob. |
 |---|---|---|---|---|---|---|
-| Hoje 12h | 29,7 °C | 61% | 1016,3 | NO 7 (24) | nublado | 0,0 mm · 21% |
-| Hoje 15h | 30,2 °C | 60% | 1013,6 | NO 9 (26) | poucas nuvens | 0,0 mm · 43% |
-| Hoje 18h | 27,5 °C | 74% | 1013,6 | O 6 (19) | poucas nuvens | 0,0 mm · 47% |
-| Hoje 21h | 24,8 °C | 86% | 1016,1 | L 5 (8) | limpo | 0,0 mm · 20% |
+| Hoje 15h | 30,2 °C | 60% | 1013,6 | NO 9 (26) | poucas nuvens | 0,0 mm · 37% |
+| Hoje 18h | 27,5 °C | 74% | 1013,6 | O 6 (19) | poucas nuvens | 0,0 mm · 41% |
+| Hoje 21h | 24,8 °C | 86% | 1016,1 | L 5 (8) | limpo | 0,0 mm · 18% |
 | Amanhã 0h | 22,5 °C | 92% | 1014,5 | L 10 (17) | encoberto | 0,0 mm · 6% |
 | Amanhã 3h | 21,5 °C | 94% | 1013,3 | SE 7 (15) | limpo | 0,0 mm · 0% |
 | Amanhã 6h | 21,4 °C | 92% | 1015,8 | L 9 (16) | encoberto | 0,0 mm · 0% |
-| Amanhã 9h | 28,4 °C | 68% | 1016,4 | N 4 (16) | encoberto | 0,0 mm · 12% |
-| Amanhã 12h | 30,4 °C | 61% | 1014,9 | NO 9 (26) | nublado | 0,0 mm · 29% |
-| Amanhã 15h | 30,4 °C | 61% | 1012,9 | O 6 (24) | encoberto | 0,2 mm · 40% |
-| Amanhã 18h | 28,0 °C | 73% | 1012,3 | N 5 (11) | nublado | 0,0 mm · 39% |
-| Amanhã 21h | 24,1 °C | 90% | 1013,9 | SE 7 (15) | nublado | 0,0 mm · 4% |
+| Amanhã 9h | 28,4 °C | 68% | 1016,4 | N 4 (16) | encoberto | 0,0 mm · 6% |
+| Amanhã 12h | 30,4 °C | 61% | 1014,9 | NO 9 (26) | nublado | 0,0 mm · 33% |
+| Amanhã 15h | 30,4 °C | 61% | 1012,9 | O 6 (24) | encoberto | 0,2 mm · 59% |
+| Amanhã 18h | 28,0 °C | 73% | 1012,3 | N 5 (11) | nublado | 0,0 mm · 59% |
+| Amanhã 21h | 24,1 °C | 90% | 1013,9 | SE 7 (15) | nublado | 0,0 mm · 10% |
 
 **O que muda no resto de hoje (até 24h):**
 
 - **Temperatura:** mínima de 23,3 °C às 23h e máxima de 30,2 °C às 14h.
 - **Umidade:** de 56% (às 16h) a 90%.
-- **Pressão:** 1016,9 hPa no início e 1015,6 hPa no fim; máxima 1016,9 às 11h, mínima 1013,1 às 16h. A estação da Prefeitura costuma marcar 2,1 hPa a mais.
-- **Vento:** predominante de noroeste, até 11 km/h, rajadas de até 26 km/h às 15h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,2 km/h em Viracopos.
+- **Pressão:** 1014,5 hPa no início e 1015,6 hPa no fim; máxima 1016,5 às 22h, mínima 1013,1 às 16h. A estação da Prefeitura costuma marcar 2,1 hPa a mais.
+- **Vento:** predominante de leste, até 11 km/h, rajadas de até 26 km/h às 15h. A estação da Prefeitura é mais abrigada: nos últimos 30 dias o vento médio lá foi de 0,7 km/h, contra 12,2 km/h em Viracopos.
 - **Instabilidade (CAPE):** até 3.560 J/kg às 19h — ar muito instável, favorece trovoadas fortes com rajadas.
 
 **O que muda amanhã (22/12):**
@@ -174,10 +172,10 @@ Em negrito, as combinações pedidas. Depois, as 10 que mais aumentam a chance e
 
 ## 2. Estação da Prefeitura de Louveira
 
-156 leituras de 15/12/2026 08:32 a 21/12/2026 09:50 (6,1 dias; cerca de 10% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
-Falhas registradas nos últimos 7 dias: valor_faltando: 38, sem_dados: 27.
+157 leituras de 15/12/2026 08:32 a 21/12/2026 11:37 (6,1 dias; cerca de 10% das leituras que a estação publicou nesse período, contando uma a cada 5,5 min).
+Falhas registradas nos últimos 7 dias: valor_faltando: 38, sem_dados: 29.
 
-Chuva conhecida hora a hora (choveu ou não): 106 de 146 horas (73%). Horas sem leitura contam quando o acumulado do ano mostra que não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.
+Chuva conhecida hora a hora (choveu ou não): 108 de 148 horas (73%). Horas sem leitura contam quando o acumulado do ano mostra que não choveu nelas, ou quando a chuva do intervalo cabe inteira na janela analisada.
 
 ### Quanto histórico ainda falta
 
@@ -199,7 +197,7 @@ Para tirar conclusão, cada condição precisa de pelo menos 30 horas em 10 dias
 | Vento de noroeste | 2 h · 2 dias · 2 com chuva | ≈ 25 dias |
 | Vento forte | 7 h · 3 dias · 3 com chuva | ≈ 13 dias |
 | Rajada forte | 7 h · 3 dias · 3 com chuva | ≈ 6 meses |
-| Umidade alta | 46 h · 7 dias · 10 com chuva | ≈ 5 dias |
+| Umidade alta | 48 h · 7 dias · 10 com chuva | ≈ 5 dias |
 | Umidade subindo | 6 h · 3 dias · 2 com chuva | ≈ 8 dias |
 | Queda de temperatura | 1 h · 1 dias · 0 com chuva | ≈ 2 meses |
 
@@ -215,7 +213,7 @@ Previsões desde 12/2021.
 | 6 h | 39.350 | 42% | 7% | 63% | 58% | Rajada forte: 31% |
 | 12 h | 39.284 | 51% | 9% | 75% | 49% | Rajada forte: 36% |
 
-**Previsão do Open-Meteo para as próximas 12 h:** 0,0 mm no total, probabilidade máxima de 47% (às 18:00).
+**Previsão do Open-Meteo para as próximas 12 h:** 0,0 mm no total, probabilidade máxima de 41% (às 18:00).
 
 ## 4. Comparação com estações vizinhas (CEMADEN, IAC, ANA, INMET)
 
@@ -236,17 +234,17 @@ Chuva por dia (mm), últimos 14 dias. "–" = sem dado (o INMET publica com atra
 | 18/12 | 3,0 | 0,2 | 4,0 | 2,2 | 1,6 |
 | 19/12 | 15,0 | 0,2 | 1,8 | 21,6 | 31,2 |
 | 20/12 | 2,7 | 0,2 | 0,6 | 0,4 | 8,6 |
-| 21/12 | 0,0 | 0,0 | 0,2 | 0,0 | 0,0 |
+| 21/12 | 0,0 | 0,0 | 0,2 | 0,2 | 0,0 |
 
 Pressão (nível do mar): nos últimos 30 dias a da Prefeitura ficou, em média, 2,1 hPa acima da de Viracopos (107 horas comparadas; correlação 0,78).
 
 ## 5. Atualização das fontes
 
-Última atualização: 2026-12-21 10:09-03:00.
+Última atualização: 2026-12-21 13:06-03:00.
 
 | Fonte | Situação | Detalhe |
 |---|---|---|
-| METAR Viracopos (IEM) | ok | 3 observações novas |
+| METAR Viracopos (IEM) | **falhou** | RuntimeError: ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=SBKP&data=tmpf&data=dwpf&data=relh&data=drct&data=sknt&data=gust&data=alti&data=mslp&data=vsby&data=wxcodes&data=metar&year1=2026&month1=12& |
 | Pluviômetros CEMADEN/IAC/ANA (SIBH) | ok | 9 horas novas |
 | ERA5 (Open-Meteo) | ok | 0 horas novas |
 | Previsões arquivadas (Open-Meteo) | ok | 0 horas novas |

@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-21T10:09-03:00",
+ "atualizado_em": "2026-12-21T13:06-03:00",
  "fontes": {
   "METAR Viracopos (IEM)": {
-   "ok": true,
-   "detalhe": "3 observações novas"
+   "ok": false,
+   "detalhe": "RuntimeError: ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=SBKP&data=tmpf&data=dwpf&data=relh&data=drct&data=sknt&data=gust&data=alti&data=mslp&data=vsby&data=wxcodes&data=metar&year1=2026&month1=12&"
   },
   "Pluviômetros CEMADEN/IAC/ANA (SIBH)": {
    "ok": true,
