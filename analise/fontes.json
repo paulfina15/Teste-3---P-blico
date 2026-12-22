@@ -1,21 +1,21 @@
 {
- "atualizado_em": "2026-12-21T18:59-03:00",
+ "atualizado_em": "2026-12-21T22:08-03:00",
  "fontes": {
   "METAR Viracopos (IEM)": {
-   "ok": false,
-   "detalhe": "RuntimeError: ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=SBKP&data=tmpf&data=dwpf&data=relh&data=drct&data=sknt&data=gust&data=alti&data=mslp&data=vsby&data=wxcodes&data=metar&year1=2026&month1=12&"
+   "ok": true,
+   "detalhe": "12 observações novas"
   },
   "Pluviômetros CEMADEN/IAC/ANA (SIBH)": {
    "ok": true,
-   "detalhe": "9 horas novas"
+   "detalhe": "8 horas novas"
   },
   "ERA5 (Open-Meteo)": {
    "ok": true,
-   "detalhe": "0 horas novas"
+   "detalhe": "24 horas novas"
   },
   "Previsões arquivadas (Open-Meteo)": {
    "ok": true,
-   "detalhe": "0 horas novas"
+   "detalhe": "24 horas novas"
   },
   "INMET A744/A755": {
    "ok": true,
