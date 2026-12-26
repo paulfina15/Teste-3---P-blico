@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-25T22:10-03:00",
+ "atualizado_em": "2026-12-26T06:52-03:00",
  "fontes": {
   "METAR Viracopos (IEM)": {
    "ok": true,
@@ -7,19 +7,19 @@
   },
   "Pluviômetros CEMADEN/IAC/ANA (SIBH)": {
    "ok": true,
-   "detalhe": "36 horas novas"
+   "detalhe": "29 horas novas"
   },
   "ERA5 (Open-Meteo)": {
    "ok": true,
-   "detalhe": "24 horas novas"
+   "detalhe": "0 horas novas"
   },
   "Previsões arquivadas (Open-Meteo)": {
    "ok": true,
-   "detalhe": "24 horas novas"
+   "detalhe": "0 horas novas"
   },
   "INMET A744/A755": {
-   "ok": false,
-   "detalhe": "falha ao consultar: HTTPSConnectionPool(host='portal.inmet.gov.br', port=443): Max retries exceeded with url: /uploads/dadoshistoricos/2026.zip (Caused by ConnectTimeoutError(<HTTPSConnection(host='portal.inmet.gov.br', port=443) at 0x7f36e9e891f0>, 'Connection to portal.inmet.gov.br timed out. (connect timeout=60)'))"
+   "ok": true,
+   "detalhe": "sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT)"
   }
  }
 }
