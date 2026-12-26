@@ -1,25 +1,25 @@
 {
- "atualizado_em": "2026-12-25T16:08-03:00",
+ "atualizado_em": "2026-12-25T22:10-03:00",
  "fontes": {
   "METAR Viracopos (IEM)": {
    "ok": true,
-   "detalhe": "8 observações novas"
+   "detalhe": "9 observações novas"
   },
   "Pluviômetros CEMADEN/IAC/ANA (SIBH)": {
-   "ok": false,
-   "detalhe": "8 horas novas; falhas: 355670101A: ConnectTimeout: HTTPSConnectionPool(host='cth.daee.sp.gov.br', port=443): Max retries exceeded with url: /sibh/api/v1/measurements/grouped?format=json&station_prefix_ids%5B%5D=9489&group_type=hour&start_date=2026-12-21T19%3A00%3A00.000Z&end_date=2026-12-25T19%3A00%3A00.000Z (Caused by ConnectTimeoutError(<HTTPSConnection(host='cth.daee.sp.gov.br', port=443) at 0x7f7a4a1bef00>, 'Connection to cth.daee.sp.gov.br timed out. (connect timeout=600)')); 2346469: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disabl"
+   "ok": true,
+   "detalhe": "36 horas novas"
   },
   "ERA5 (Open-Meteo)": {
    "ok": true,
-   "detalhe": "0 horas novas"
+   "detalhe": "24 horas novas"
   },
   "Previsões arquivadas (Open-Meteo)": {
    "ok": true,
-   "detalhe": "0 horas novas"
+   "detalhe": "24 horas novas"
   },
   "INMET A744/A755": {
-   "ok": true,
-   "detalhe": "sem novidade (arquivo de 2026 de Fri, 04 Dec 2026 17:24:47 GMT)"
+   "ok": false,
+   "detalhe": "falha ao consultar: HTTPSConnectionPool(host='portal.inmet.gov.br', port=443): Max retries exceeded with url: /uploads/dadoshistoricos/2026.zip (Caused by ConnectTimeoutError(<HTTPSConnection(host='portal.inmet.gov.br', port=443) at 0x7f36e9e891f0>, 'Connection to portal.inmet.gov.br timed out. (connect timeout=60)'))"
   }
  }
 }
