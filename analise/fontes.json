@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T08:23-03:00",
+ "atualizado_em": "2026-12-28T19:24-03:00",
  "fontes": {
   "METAR Viracopos (IEM)": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "Pluviômetros CEMADEN/IAC/ANA (SIBH)": {
    "ok": true,
-   "detalhe": "32 horas novas"
+   "detalhe": "33 horas novas"
   },
   "ERA5 (Open-Meteo)": {
    "ok": true,
